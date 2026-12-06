@@ -19,8 +19,11 @@ const fragmentMono = Fragment_Mono({
 });
 
 export const metadata: Metadata = {
-  // TODO(dawid): final title/description are written in phase 1 (content)
-  title: "Dawid Zębacki",
+  // TODO(dawid): final title/description are polished at the end
+  title: {
+    default: "Dawid Zębacki: full-stack engineer building AI agents",
+    template: "%s | Dawid Zębacki",
+  },
   description: "Personal site of Dawid Zębacki.",
 };
 
