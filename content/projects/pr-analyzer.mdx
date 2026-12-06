@@ -2,7 +2,7 @@
 title: PR Analyzer
 slug: pr-analyzer
 summary: "A dashboard that scores GitHub pull requests with an LLM, and measures how far to trust it on 40 real PRs."
-role: "Author" # TODO(dawid): confirm "solo"
+role: "Author, solo"
 stack:
   - Next.js 16
   - React 19
@@ -13,7 +13,7 @@ stack:
   - Storybook
   - Vitest
   - Playwright
-period: "2026" # TODO(dawid): confirm the year
+period: "2026"
 status: live
 links:
   demo: "https://dawidzebacki-pr-analyzer.vercel.app/"
@@ -26,11 +26,11 @@ featured: true
 
 ## Problem
 
-TODO(dawid): one or two sentences on why you built it (what was wrong with reviewing PRs, or what you wanted to learn).
+When I build my own things there is nobody to review my pull requests, so I used to merge them as they were. I wanted a reviewer that works from rules I set, and it was also a good excuse to build something with AI from zero that solves a real problem of mine.
 
 ## My role
 
-TODO(dawid): confirm you built all of it alone. In short: product, UI, the LLM integration and the evaluation harness.
+I built it alone, end to end: the product idea, the UI, the LLM integration and the evaluation harness. I built the first version about six months ago and recently added the evals to CI, so every change is measured against the 40 PRs.
 
 ## Key decisions
 
