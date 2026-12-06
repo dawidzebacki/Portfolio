@@ -8,9 +8,8 @@ export const site = {
     { href: "/cv", label: "CV" },
   ],
   socials: [
-    // TODO(dawid): confirm the exact profile URLs
     { label: "GitHub", href: "https://github.com/dawidzebacki" },
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/TODO-dawid" },
-    { label: "YouTube", href: "https://www.youtube.com/@TODO-dawid" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/dawidzebacki/" },
+    { label: "YouTube", href: "https://www.youtube.com/@czlowiekintheloop" },
   ],
 } as const;
