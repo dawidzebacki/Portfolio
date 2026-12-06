@@ -1,0 +1,42 @@
+import { z } from "zod";
+
+export const projectSchema = z.object({
+  title: z.string().min(1),
+  slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
+  summary: z.string().min(1), // one sentence, shown on the card
+  role: z.string().min(1), // e.g. "Author, solo"
+  stack: z.array(z.string().min(1)).min(1),
+  period: z.string().min(1), // e.g. "2026"
+  status: z.enum(["live", "in-progress", "archived"]),
+  links: z.object({
+    repo: z.url().optional(),
+    demo: z.url().optional(),
+    video: z.url().optional(),
+  }),
+  cover: z.string().optional(),
+  order: z.number().int(),
+  featured: z.boolean(),
+});
+export type Project = z.infer<typeof projectSchema>;
+
+export const videoSchema = z.object({
+  youtubeId: z.string().regex(/^[\w-]{11}$/),
+  title: z.string().min(1),
+  publishedAt: z.iso.date(),
+  featured: z.boolean(),
+});
+export type Video = z.infer<typeof videoSchema>;
+
+export const profileSchema = z.object({
+  name: z.string().min(1),
+  role: z.string().min(1),
+  location: z.string().min(1),
+  availability: z.string().min(1),
+  email: z.email(),
+  socials: z.object({
+    linkedin: z.url(),
+    github: z.url(),
+    youtube: z.url(),
+  }),
+});
+export type Profile = z.infer<typeof profileSchema>;
