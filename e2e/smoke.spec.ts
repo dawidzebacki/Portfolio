@@ -249,3 +249,13 @@ test("footer name jumps back to the top", async ({ page }) => {
     .click();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
+
+test("llms.txt is plain text and lists both languages", async ({ request }) => {
+  const res = await request.get("/llms.txt");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("text/plain");
+  const body = await res.text();
+  expect(body).toMatch(/^# Dawid Zębacki/);
+  expect(body).toContain("/en/ai-implementation");
+  expect(body).toContain("/pl/wdrozenia-ai");
+});
