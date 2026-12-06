@@ -58,10 +58,12 @@ Zrobiłem go sam, od początku do końca: pomysł, interfejs, integrację z LLM 
 
 ## Kluczowe decyzje
 
-- **Interfejs LLM niezależny od dostawcy.** Aplikacja nie wie, który model odpowiada. Dziś to `gpt-oss-120b` na Groq i można go zmienić bez ruszania reszty.
-- **Nigdy nie ufać surowej odpowiedzi modelu.** Każda odpowiedź przechodzi walidację Zod, a przy błędzie jest ponowna próba z naprawą.
-- **Wersjonowane prompty.** Każdy przebieg ewaluacji ma przypisany dokładny prompt, więc zmiana wyników ma widoczną przyczynę.
-- **Najpierw ewaluacja, potem wiara.** Zanim cokolwiek powiem o jakości, harness puszcza analizator na 40 prawdziwych pull requestach.
+- **Interfejs LLM niezależny od dostawcy.** Aplikacja nie wie, który model odpowiada. Groq, Gemini i adapter Claude siedzą za jednym małym interfejsem, więc podmiana dotyka jednego miejsca.
+- **Nigdy nie ufam surowej odpowiedzi modelu.** Każda odpowiedź przechodzi walidację Zod. Nieudana walidacja daje jedną ponowną próbę z opisem błędu, a PR, który nadal się nie udaje, trafia na listę nieocenionych. Wynik łączny liczy kod, nigdy model.
+- **Zamrożone, wersjonowane prompty.** Test liczy skrót wszystkiego, co dostaje model. Poprawa promptu to nowy plik, więc zapisana wersja zawsze oznacza to samo wejście.
+- **Treść PR-a to dane, nie polecenia.** Piszą ją obcy ludzie, więc model ją ocenia, a nie wykonuje.
+- **Najpierw ewaluacja, potem wiara.** Harness ocenia 40 prawdziwych pull requestów względem ręcznie sprawdzonych zakresów i raportuje błąd, udział w zakresie, stabilność, opóźnienie i koszt.
+- **Ewaluacja chodzi w CI.** Pull request, który zmienia prompty albo kod oceniania, jest porównywany z zapisaną wartością bazową i oblewa, gdy jakość spada.
 
 ## Wynik
 
@@ -73,10 +75,30 @@ Na 40 prawdziwych pull requestach (60 wywołań):
   <Fact value="0,001 $">za jeden PR, w przybliżeniu.</Fact>
 </Facts>
 
-<Note label="jedno uczciwe zastrzeżenie" marked="Jest też w README repo: oczekiwane zakresy ocen w zbiorze 40 PR-ów to moje własne szkice, których nikt nie zrecenzował.">
+<Note label="jedno uczciwe zastrzeżenie" marked="Wpływ (Impact) jest zawyżany, a przejrzenie etykiet tego nie zmieniło.">
 
-Dokładność mierzy więc zgodność z moimi szkicami, a nie z ludzkim osądem. Najsłabiej wypada wpływ (Impact): mieści się w oczekiwanym zakresie w 40% PR-ów, a w 24 na 40 jest powyżej. Nie wiem jeszcze, czy to model jest łaskawy, czy moje szkice są surowe.
+W 25 z 40 PR-ów model daje Impact powyżej sprawdzonego zakresu, a w żadnym poniżej. W recenzji zmieniłem tylko 6 z 40 zakresów Impact, więc bardziej prawdopodobne jest, że model jest łaskawy, a nie że etykiety są surowe. W zakresie mieści się: Impact 37,5%, AI Leverage 77,5%, Quality 90%. Ograniczenia: jeden recenzent (ja), który widział szkice zakresów napisane przez model Claude, i 40 przypadków z kilku dobrze utrzymanych repozytoriów.
 
 </Note>
+
+## Jedna iteracja, zmierzona
+
+Moja hipoteza: pasma Impact w prompcie `score.v1` są zbyt łaskawe na dole skali. `score.v2` zmienia tylko tę sekcję, a test pilnuje, że reszta jest identyczna.
+
+- Błąd Impact spadł z **13,64 do 9,49** punktu, a błąd wyniku łącznego z **7,13 do 4,02**.
+- Przekorygowało. 10 PR-ów dostaje teraz wynik poniżej zakresu, a wcześniej żaden.
+- Kotwice v2 wybrałem po obejrzeniu błędów v1 na tych samych 40 PR-ach, więc nie ma zbioru kontrolnego, a zysk jest pewnie zawyżony.
+
+Dlatego v2 nie jest na produkcji. Otwarte pytanie: złagodzić go, czy najpierw zrobić ślepą drugą recenzję etykiet Impact.
+
+## Dwóch dostawców, jeden prompt
+
+Groq i Gemini na tym samym prompcie i etykietach, na 20 PR-ach ocenionych przez obu.
+
+- Gemini ląduje bliżej na Impact (85% w zakresie wobec 50%), ale zawyża Quality (45% w zakresie wobec 90%). Dwa błędy na wyniku łącznym się znoszą: 6,26 wobec 6,37.
+- Groq jest około czterech razy szybszy (p50 959 ms wobec 3929 ms) i cztery razy tańszy według cennika (0,00096 $ wobec 0,0038 $ za PR).
+- Adapter Claude istnieje, ale go nie zmierzyłem. Brak klucza API i budżetu.
+
+Dwadzieścia PR-ów z trzech repozytoriów, po jednym przebiegu. O tych udziałach decyduje różnica kilku PR-ów, więc czytaj je jako kierunek, nie wyrok.
 
 {/* TODO(dawid): 2-3 szczere zdania. (section "Czego się nauczyłem") */}

@@ -1,7 +1,7 @@
 ---
 title: PR Analyzer
 slug: pr-analyzer
-summary: "A dashboard that scores GitHub pull requests with an LLM, and measures how far to trust it on 40 real PRs."
+summary: "A dashboard that scores GitHub pull requests with an LLM, and measures how far to trust it on 40 reviewed PRs."
 role: "Author, solo"
 stack:
   - LLM (Groq, gpt-oss-120b)
@@ -58,10 +58,12 @@ I built it alone, end to end: the product idea, the UI, the LLM integration and 
 
 ## Key decisions
 
-- **A provider-agnostic LLM interface.** The app does not know which model answers. Today that is `gpt-oss-120b` on Groq, and it can change without touching the rest.
-- **Never trust raw model output.** Every answer is validated with Zod, and a failed validation triggers a repair retry.
-- **Versioned prompts.** Each evaluation run maps to an exact prompt, so a change in results has a visible cause.
-- **Evaluate before believing.** A harness runs the analyzer over 40 real pull requests before I say anything about quality.
+- **A provider-agnostic LLM interface.** The app does not know which model answers. Groq, Gemini and a Claude adapter sit behind one small interface, so a swap touches one place.
+- **Never trust raw model output.** Every answer is validated with Zod. A failed validation gets one repair call that includes the error, and a PR that still fails is listed as not scored. The total is computed in code, never taken from the model.
+- **Frozen, versioned prompts.** A test hashes everything the model receives. Improving a prompt means a new file, so a stored version always means the same input.
+- **PR text is input, not instructions.** It is written by strangers, so the model judges it and does not obey it.
+- **Evaluate before believing.** A harness scores 40 real pull requests against hand-reviewed ranges and reports error, in-range share, stability, latency and cost.
+- **The eval runs in CI.** A pull request that touches prompts or scoring code is compared with a committed baseline and fails if quality drops.
 
 ## Result
 
@@ -73,10 +75,30 @@ On 40 real pull requests (60 calls):
   <Fact value="$0.001">per pull request, about.</Fact>
 </Facts>
 
-<Note label="one honest caveat" marked="The repo's README says it too: the expected score ranges in the 40-PR dataset are my own unreviewed drafts.">
+<Note label="one honest caveat" marked="Impact is overstated, and reviewing the labels did not change that.">
 
-So the accuracy figures measure agreement with those drafts, not with human judgement. The weakest dimension is Impact (inside the expected range on 40% of PRs, and above it on 24 of 40), and I do not yet know whether the model is generous or my drafts are strict.
+On 25 of 40 PRs the model scores Impact above the reviewed range, and on none below it. Only 6 of the 40 Impact ranges were edited in review, so a generous model is more likely than strict labels. Inside the range: Impact 37.5%, AI Leverage 77.5%, Quality 90%. The limits: one reviewer (me), who saw draft ranges written by a Claude model, and 40 cases from a few well-maintained repositories.
 
 </Note>
+
+## One iteration, measured
+
+My hypothesis was that the Impact bands in prompt `score.v1` are too generous at the low end. `score.v2` changes only that section, and a test checks that the rest is identical.
+
+- Impact error fell from **13.64 to 9.49** points, and the error of the total score from **7.13 to 4.02**.
+- It overcorrected. 10 PRs now score below the range, against none before.
+- The v2 anchors were chosen after I looked at the v1 errors on the same 40 PRs, so there is no held-out set and the gain is probably overstated.
+
+So v2 is not in production. The open question is whether to soften it or to get a blind second review of the Impact labels first.
+
+## Two providers, one prompt
+
+Groq and Gemini on the same prompt and labels, on the 20 PRs both scored.
+
+- Gemini lands closer on Impact (85% in range against 50%) but overscores Quality (45% in range against 90%). The two errors on the total score cancel out: 6.26 against 6.37.
+- Groq is about four times faster (p50 959 ms against 3929 ms) and four times cheaper at list price ($0.00096 against $0.0038 per PR).
+- The Claude adapter exists, but I did not measure it. No API key, no budget.
+
+Twenty PRs from three repositories, one run each. Differences of a few PRs decide these shares, so read them as a direction, not a verdict.
 
 {/* TODO(dawid): 2–3 honest sentences. (section "What I learned") */}
