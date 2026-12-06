@@ -4,9 +4,9 @@ import type { Locale } from "./config";
 // Long-form content (home, business, case studies) lives in /content.
 const en = {
   meta: {
-    siteTitle: "Dawid Zębacki: full-stack engineer building AI agents",
+    siteTitle: "Dawid Zębacki: AI engineer and frontend expert",
     siteDescription:
-      "Personal site of Dawid Zębacki: full-stack engineer, frontend at the core, building AI agents. Projects, videos and contact.",
+      "Personal site of Dawid Zębacki: AI engineer, frontend expert, hands-on full-stack. Projects from scratch to production, videos and contact.",
     ogLocale: "en_GB",
   },
   skip: "Skip to content",
@@ -43,11 +43,12 @@ const en = {
   },
   home: {
     learningLead: "Currently learning:",
-    heroHintText: "Running a company, not hiring a developer?",
-    heroHintLink: "AI for companies",
+    heroHintText:
+      "Run a company outside IT, or want someone to tighten up your processes?",
+    heroHintLink: "AI for non-IT companies",
     companiesText:
-      "Not hiring a developer? I also help companies without an IT department put AI to work in everyday processes, from the first chat to rollout. Mostly in Poland, where I can come on site. Elsewhere, remotely.",
-    companiesLink: "AI implementation for companies",
+      "I also help companies outside IT put AI to work in everyday processes and tighten them up, from the first chat to rollout. Mostly in Poland, where I can come on site. Elsewhere, remotely.",
+    companiesLink: "AI implementation for non-IT companies",
     contactText:
       "E-mail is the quickest way. I reply to recruiters and to people with interesting problems. Boring problems too, eventually.",
   },
@@ -80,7 +81,7 @@ const en = {
   og: {
     eyebrowBusiness: "for companies · poland · b2b",
     eyebrowCaseStudy: "case study",
-    businessSubtitle: "Free chat, audit, rollout and support.",
+    businessSubtitle: "Free chat, getting in, rollout and support.",
   },
 };
 
@@ -88,9 +89,9 @@ export type Dictionary = typeof en;
 
 const pl: Dictionary = {
   meta: {
-    siteTitle: "Dawid Zębacki: full-stack developer budujący agentów AI",
+    siteTitle: "Dawid Zębacki: inżynier AI i ekspert od frontendu",
     siteDescription:
-      "Strona Dawida Zębackiego: full-stack developer, frontend w sercu, buduję agentów AI. Projekty, filmy i kontakt.",
+      "Strona Dawida Zębackiego: inżynier AI, ekspert od frontendu, full-stack w praktyce. Projekty od zera do produkcji, filmy i kontakt.",
     ogLocale: "pl_PL",
   },
   skip: "Przejdź do treści",
@@ -130,11 +131,12 @@ const pl: Dictionary = {
   },
   home: {
     learningLead: "Czego się uczę:",
-    heroHintText: "Prowadzisz firmę, a nie szukasz developera?",
-    heroHintLink: "Wdrożenia AI",
+    heroHintText:
+      "Prowadzisz firmę spoza IT albo szukasz kogoś, kto uporządkuje Ci procesy?",
+    heroHintLink: "Wdrożenia AI w firmach spoza IT",
     companiesText:
-      "Nie szukasz developera? Pomagam też firmom bez działu IT wdrożyć AI w codziennych procesach, od pierwszej rozmowy do wdrożenia. Głównie w Polsce, bo mogę przyjechać na miejsce. Za granicą zdalnie.",
-    companiesLink: "Wdrożenia AI w firmach",
+      "Pomagam też firmom spoza IT wdrożyć AI w codziennych procesach i je uporządkować, od pierwszej rozmowy do wdrożenia. Głównie w Polsce, bo mogę przyjechać na miejsce. Za granicą zdalnie.",
+    companiesLink: "Wdrożenia AI w firmach spoza IT",
     contactText:
       "Najszybciej mailem. Odpisuję rekruterom i ludziom z ciekawymi problemami. Z nudnymi też, tylko wolniej.",
   },
@@ -166,7 +168,8 @@ const pl: Dictionary = {
   og: {
     eyebrowBusiness: "dla firm · polska · b2b",
     eyebrowCaseStudy: "case study",
-    businessSubtitle: "Bezpłatna rozmowa, audyt, wdrożenie i opieka.",
+    businessSubtitle:
+      "Bezpłatna rozmowa, wejście do firmy, wdrożenie i opieka.",
   },
 };
 

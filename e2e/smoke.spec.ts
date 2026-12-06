@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const routes = [
-  { path: "/en", heading: /full-stack engineer/i, lang: "en" },
+  { path: "/en", heading: /ai engineer/i, lang: "en" },
   { path: "/en/projects", heading: /projects/i, lang: "en" },
   { path: "/en/projects/pr-analyzer", heading: /pr analyzer/i, lang: "en" },
   { path: "/en/projects/treeagent", heading: /treeagent/i, lang: "en" },
@@ -12,7 +12,7 @@ const routes = [
     heading: /ai implementation for companies/i,
     lang: "en",
   },
-  { path: "/pl", heading: /full-stack developer/i, lang: "pl" },
+  { path: "/pl", heading: /inżynier ai/i, lang: "pl" },
   { path: "/pl/projects", heading: /projekty/i, lang: "pl" },
   { path: "/pl/projects/pr-analyzer", heading: /pr analyzer/i, lang: "pl" },
   { path: "/pl/projects/treeagent", heading: /treeagent/i, lang: "pl" },
@@ -232,6 +232,9 @@ test("home links to the business page from nav and from the companies section", 
   await expect(page).toHaveURL(/\/en\/ai-implementation$/);
 
   await page.goto("/pl");
-  await page.getByRole("link", { name: /wdrożenia ai w firmach/i }).click();
+  await page
+    .getByRole("link", { name: /wdrożenia ai w firmach/i })
+    .first()
+    .click();
   await expect(page).toHaveURL(/\/pl\/wdrozenia-ai$/);
 });

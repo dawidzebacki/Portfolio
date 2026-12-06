@@ -49,7 +49,7 @@ export function Hero({ locale }: { locale: Locale }) {
             viewBox="0 0 220 64"
             preserveAspectRatio="none"
             aria-hidden="true"
-            className="pointer-events-none absolute -top-[34%] -left-[15%] h-[164%] w-[134%] overflow-visible"
+            className="pointer-events-none absolute -top-[34%] -left-[7%] h-[164%] w-[126%] overflow-visible"
           >
             <path
               d={LOOP}

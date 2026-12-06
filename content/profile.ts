@@ -14,13 +14,13 @@ const shared = {
 const profiles: Record<Locale, Profile> = {
   en: profileSchema.parse({
     ...shared,
-    role: "Full-stack engineer, frontend at the core, building AI agents",
+    role: "AI engineer, frontend expert, hands-on full-stack",
     location: "Rumia (Tricity), Poland",
     availability: "Open to work: remote / Tricity",
   }),
   pl: profileSchema.parse({
     ...shared,
-    role: "Full-stack developer, frontend w sercu, buduję agentów AI",
+    role: "Inżynier AI, ekspert od frontendu, full-stack w praktyce",
     location: "Rumia (Trójmiasto), Polska",
     availability: "Otwarty na oferty: zdalnie / Trójmiasto",
   }),
