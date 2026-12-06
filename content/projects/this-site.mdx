@@ -1,0 +1,49 @@
+---
+title: This site
+slug: this-site
+summary: "My personal site, built with Claude Code in one weekend with me deciding and the agent typing."
+role: "Author, with Claude Code"
+stack:
+  - Next.js
+  - TypeScript
+  - Tailwind CSS
+  - MDX
+  - Zod
+  - Vercel
+period: "2026"
+status: live
+links:
+  repo: "https://github.com/dawidzebacki/Portfolio"
+order: 3
+featured: true
+---
+
+{/* DRAFT: the sections marked TODO(dawid) need your real numbers. */}
+
+## Problem
+
+A recruiter should know in 30 seconds who I am, what I build and how to reach me. And the site itself is a sample of my frontend work, so the code has to hold up.
+
+## My role
+
+I wrote the plan (`PLAN.md`) and made the decisions. Claude Code wrote the code, one small commit at a time. The rule was: the agent writes, the human decides.
+
+## Key decisions
+
+- **Content in MDX files, no CMS.** Frontmatter is validated with Zod, so the build fails when a field is missing instead of shipping a half-empty page.
+- **Server Components by default.** `"use client"` only where state or events need it (so far: the theme toggle).
+- **One phase at a time.** After each phase the agent stops, shows what it did and lists what it needs from me.
+- **No UI library.** Tailwind and a handful of components.
+
+## Result
+
+TODO(dawid): Lighthouse scores (mobile), total build time, number of commits. Fill in after phase 5.
+
+## What I learned
+
+TODO(dawid): 2–3 honest sentences, after the build.
+
+## Links
+
+- [Source code](https://github.com/dawidzebacki/Portfolio)
+- TODO(dawid): link to episode 4 once it is published.
