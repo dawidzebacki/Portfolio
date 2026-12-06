@@ -1,0 +1,57 @@
+---
+title: Ta strona
+slug: this-site
+summary: "Moja strona osobista, zbudowana z Claude Code w jeden weekend: ja decyduję, agent pisze."
+role: "Autor, z Claude Code"
+stack:
+  - Next.js
+  - TypeScript
+  - Tailwind CSS
+  - MDX
+  - Zod
+  - Vercel
+period: "2026"
+status: live
+links:
+  repo: "https://github.com/dawidzebacki/Portfolio"
+order: 3
+featured: true
+---
+
+{/* DRAFT: sekcje z TODO(dawid) czekają na Twoje prawdziwe liczby. */}
+
+## Problem
+
+Rekruter powinien w 30 sekund wiedzieć, kim jestem, co buduję i jak mnie złapać. A strona jest też próbką mojej pracy we froncie, więc kod musi się bronić.
+
+## Moja rola
+
+Napisałem plan (`PLAN.md`) i podejmowałem decyzje. Claude Code pisał kod, po jednym małym commicie. Zasada była prosta: agent pisze, człowiek decyduje.
+
+## Kluczowe decyzje
+
+- **Treść w plikach MDX, bez CMS-a.** Frontmatter jest walidowany Zodem, więc build pada, gdy brakuje pola, zamiast wypuścić do połowy pustą stronę.
+- **Domyślnie Server Components.** `"use client"` tylko tam, gdzie potrzebny jest stan albo zdarzenia (na razie: przełącznik motywu i języka).
+- **Jedna faza naraz.** Po każdej fazie agent staje, pokazuje, co zrobił, i wypisuje, czego potrzebuje ode mnie.
+- **Bez biblioteki UI.** Tailwind i garść komponentów.
+
+## Wynik
+
+Pomiary laboratoryjne (build produkcyjny na lokalnym serwerze, symulowany mobile na wolnym 4G, trzy przebiegi na stronę):
+
+- Lighthouse **100 / 100 / 100 / 100** (wydajność, dostępność, dobre praktyki, SEO) na stronie głównej i na case study.
+- LCP około **0,76 s**, całkowity czas blokowania poniżej **35 ms**, przesunięcie układu **0**.
+- **0** naruszeń WCAG 2.2 AA wykrytych przez axe, w jasnym i ciemnym motywie.
+- **32** testy end-to-end i próg Lighthouse 95 na każdym pull requeście.
+- **33** małe commity, więc całą historię da się przeczytać jak opowieść.
+
+TODO(dawid): zmierzyć jeszcze raz na domenie produkcyjnej i dopisać czas buildu.
+
+## Czego się nauczyłem
+
+TODO(dawid): 2-3 szczere zdania, po zakończeniu budowy.
+
+## Linki
+
+- [Kod źródłowy](https://github.com/dawidzebacki/Portfolio)
+- TODO(dawid): link do odcinka 4, gdy wyjdzie.

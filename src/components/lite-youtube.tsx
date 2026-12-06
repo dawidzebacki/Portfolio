@@ -4,7 +4,15 @@ import Image from "next/image";
 import { useState } from "react";
 
 // Thumbnail first; the iframe (and YouTube's JS) loads only after a click.
-export function LiteYouTube({ id, title }: { id: string; title: string }) {
+export function LiteYouTube({
+  id,
+  title,
+  playLabel,
+}: {
+  id: string;
+  title: string;
+  playLabel: string;
+}) {
   const [active, setActive] = useState(false);
 
   return (
@@ -21,7 +29,7 @@ export function LiteYouTube({ id, title }: { id: string; title: string }) {
         <button
           type="button"
           onClick={() => setActive(true)}
-          aria-label={`Play video: ${title}`}
+          aria-label={`${playLabel}: ${title}`}
           className="group absolute inset-0 h-full w-full"
         >
           <Image

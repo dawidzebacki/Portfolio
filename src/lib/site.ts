@@ -16,12 +16,6 @@ export const site = {
   // Production URL: NEXT_PUBLIC_SITE_URL (custom domain, phase 6) wins, then the
   // Vercel production domain, then localhost for local builds.
   url: resolveSiteUrl(),
-  nav: [
-    { href: "/projects", label: "Projects" },
-    { href: "/videos", label: "Videos" },
-    { href: "/wdrozenia-ai", label: "Wdrożenia AI", lang: "pl" },
-    { href: "/#contact", label: "Contact" },
-  ] as readonly { href: string; label: string; lang?: string }[],
   socials: [
     { label: "GitHub", href: "https://github.com/dawidzebacki" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/dawidzebacki/" },

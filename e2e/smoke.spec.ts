@@ -1,17 +1,34 @@
 import { expect, test } from "@playwright/test";
 
 const routes = [
-  { path: "/", heading: /full-stack engineer/i },
-  { path: "/projects", heading: /projects/i },
-  { path: "/projects/pr-analyzer", heading: /pr analyzer/i },
-  { path: "/projects/treeagent", heading: /treeagent/i },
-  { path: "/projects/this-site", heading: /this site/i },
-  { path: "/videos", heading: /videos/i },
-  { path: "/wdrozenia-ai", heading: /wdrożenia ai w firmach/i },
+  { path: "/en", heading: /full-stack engineer/i, lang: "en" },
+  { path: "/en/projects", heading: /projects/i, lang: "en" },
+  { path: "/en/projects/pr-analyzer", heading: /pr analyzer/i, lang: "en" },
+  { path: "/en/projects/treeagent", heading: /treeagent/i, lang: "en" },
+  { path: "/en/projects/this-site", heading: /this site/i, lang: "en" },
+  { path: "/en/videos", heading: /videos/i, lang: "en" },
+  {
+    path: "/en/ai-implementation",
+    heading: /ai implementation for companies/i,
+    lang: "en",
+  },
+  { path: "/pl", heading: /full-stack developer/i, lang: "pl" },
+  { path: "/pl/projects", heading: /projekty/i, lang: "pl" },
+  { path: "/pl/projects/pr-analyzer", heading: /pr analyzer/i, lang: "pl" },
+  { path: "/pl/projects/treeagent", heading: /treeagent/i, lang: "pl" },
+  { path: "/pl/projects/this-site", heading: /ta strona/i, lang: "pl" },
+  { path: "/pl/videos", heading: /filmy/i, lang: "pl" },
+  {
+    path: "/pl/wdrozenia-ai",
+    heading: /wdrożenia ai w firmach/i,
+    lang: "pl",
+  },
 ];
 
-for (const { path, heading } of routes) {
-  test(`${path} loads with one h1 and no console errors`, async ({ page }) => {
+for (const { path, heading, lang } of routes) {
+  test(`${path} loads with one h1, lang=${lang} and no console errors`, async ({
+    page,
+  }) => {
     const problems: string[] = [];
     page.on("pageerror", (e) => problems.push(`pageerror: ${e.message}`));
     page.on("console", (m) => {
@@ -20,6 +37,7 @@ for (const { path, heading } of routes) {
 
     const response = await page.goto(path);
     expect(response?.status()).toBe(200);
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
       heading,
@@ -29,36 +47,104 @@ for (const { path, heading } of routes) {
 }
 
 test("unknown route shows the 404 page with status 404", async ({ page }) => {
-  const response = await page.goto("/does-not-exist");
+  const response = await page.goto("/en/does-not-exist");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     /not in the loop/i,
   );
 });
 
-test("main navigation links work", async ({ page }) => {
-  await page.goto("/");
+test("a business slug from the other language is a 404", async ({ page }) => {
+  expect((await page.goto("/en/wdrozenia-ai"))?.status()).toBe(404);
+  expect((await page.goto("/pl/ai-implementation"))?.status()).toBe(404);
+});
+
+test("root redirects by the browser language", async ({ browser }) => {
+  for (const [locale, expected] of [
+    ["pl-PL", /\/pl$/],
+    ["de-DE", /\/en$/],
+    ["en-GB", /\/en$/],
+  ] as const) {
+    const context = await browser.newContext({ locale });
+    const page = await context.newPage();
+    await page.goto("/");
+    expect(page.url()).toMatch(expected);
+    await context.close();
+  }
+});
+
+test("main navigation links work (EN)", async ({ page }) => {
+  await page.goto("/en");
   const nav = page.getByRole("navigation", { name: "Main" });
 
   await nav.getByRole("link", { name: "projects" }).click();
-  await expect(page).toHaveURL(/\/projects$/);
+  await expect(page).toHaveURL(/\/en\/projects$/);
 
   await nav.getByRole("link", { name: "videos" }).click();
-  await expect(page).toHaveURL(/\/videos$/);
+  await expect(page).toHaveURL(/\/en\/videos$/);
 
   await nav.getByRole("link", { name: "contact" }).click();
-  await expect(page).toHaveURL(/\/#contact$/);
+  await expect(page).toHaveURL(/\/en#contact$/);
   await expect(page.getByRole("heading", { name: /contact/i })).toBeVisible();
 });
 
+test("main navigation links work (PL)", async ({ page }) => {
+  await page.goto("/pl");
+  const nav = page.getByRole("navigation", { name: "Główna" });
+
+  await nav.getByRole("link", { name: "projekty" }).click();
+  await expect(page).toHaveURL(/\/pl\/projects$/);
+
+  await nav.getByRole("link", { name: "filmy" }).click();
+  await expect(page).toHaveURL(/\/pl\/videos$/);
+
+  await nav.getByRole("link", { name: "wdrożenia ai" }).click();
+  await expect(page).toHaveURL(/\/pl\/wdrozenia-ai$/);
+});
+
 test("project card opens its case study", async ({ page }) => {
-  await page.goto("/projects");
+  await page.goto("/en/projects");
   await page.getByRole("link", { name: "PR Analyzer" }).click();
-  await expect(page).toHaveURL(/\/projects\/pr-analyzer$/);
+  await expect(page).toHaveURL(/\/en\/projects\/pr-analyzer$/);
+});
+
+test("language switcher keeps you on the same page", async ({ page }) => {
+  await page.goto("/en/projects/pr-analyzer");
+  await page.getByRole("link", { name: "Przełącz na polski" }).click();
+  await expect(page).toHaveURL(/\/pl\/projects\/pr-analyzer$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "pl");
+
+  await page.getByRole("link", { name: "Switch to English" }).click();
+  await expect(page).toHaveURL(/\/en\/projects\/pr-analyzer$/);
+});
+
+test("language switcher maps the business page to its sibling slug", async ({
+  page,
+}) => {
+  await page.goto("/en/ai-implementation");
+  await page.getByRole("link", { name: "Przełącz na polski" }).click();
+  await expect(page).toHaveURL(/\/pl\/wdrozenia-ai$/);
+
+  await page.getByRole("link", { name: "Switch to English" }).click();
+  await expect(page).toHaveURL(/\/en\/ai-implementation$/);
+});
+
+test("pages declare canonical and hreflang alternates", async ({ page }) => {
+  await page.goto("/en/projects");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    /\/en\/projects$/,
+  );
+  await expect(
+    page.locator('link[rel="alternate"][hreflang="pl"]'),
+  ).toHaveAttribute("href", /\/pl\/projects$/);
+  await expect(
+    page.locator('link[rel="alternate"][hreflang="x-default"]'),
+  ).toHaveAttribute("href", /\/en\/projects$/);
 });
 
 test("skip link is the first tab stop and jumps to main", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/en");
   await page.keyboard.press("Tab");
   const skip = page.getByRole("link", { name: "Skip to content" });
   await expect(skip).toBeFocused();
@@ -71,7 +157,7 @@ test("theme toggle cycles system, light, dark and persists", async ({
   page,
 }) => {
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto("/");
+  await page.goto("/en");
   const html = page.locator("html");
   const toggle = page.getByRole("button", { name: /^Theme:/ });
 
@@ -88,37 +174,64 @@ test("theme toggle cycles system, light, dark and persists", async ({
   await expect(html).toHaveClass(/dark/);
 });
 
-test("request CV link is a mailto with a subject", async ({ page }) => {
-  await page.goto("/");
-  const link = page.getByRole("link", { name: "Request CV" });
-  await expect(link).toHaveAttribute(
-    "href",
-    /^mailto:.+\?subject=CV%20request$/,
+test("theme toggle speaks Polish on /pl", async ({ page }) => {
+  await page.goto("/pl");
+  await expect(page.getByRole("button", { name: /^Motyw:/ })).toHaveText(
+    "auto",
   );
 });
 
-test("business page is Polish and offers a free conversation", async ({
+test("request CV link is a mailto with a localized subject", async ({
   page,
 }) => {
-  await page.goto("/wdrozenia-ai");
-  await expect(page.locator("[lang='pl']").first()).toBeVisible();
+  await page.goto("/en");
+  await expect(page.getByRole("link", { name: "Request CV" })).toHaveAttribute(
+    "href",
+    /^mailto:.+\?subject=CV%20request$/,
+  );
+  await page.goto("/pl");
+  await expect(page.getByRole("link", { name: "Poproś o CV" })).toHaveAttribute(
+    "href",
+    /^mailto:.+\?subject=Pro%C5%9Bba%20o%20CV$/,
+  );
+});
+
+test("business page (PL) offers a free conversation and no price list", async ({
+  page,
+}) => {
+  await page.goto("/pl/wdrozenia-ai");
   const cta = page
     .getByRole("link", { name: "Umów bezpłatną rozmowę" })
     .first();
   await expect(cta).toHaveAttribute("href", /^(mailto:|https:\/\/)/);
-  // Pricing section gives orientation but no price list.
   await expect(
     page.getByRole("heading", { name: /ile to kosztuje/i }),
   ).toBeVisible();
 });
 
+test("business page (EN) says where I work on site and where remotely", async ({
+  page,
+}) => {
+  await page.goto("/en/ai-implementation");
+  const cta = page
+    .getByRole("link", { name: "Book a free intro call" })
+    .first();
+  await expect(cta).toHaveAttribute("href", /^(mailto:|https:\/\/)/);
+  await expect(page.getByText(/in Poland, yes/i)).toBeVisible();
+  await expect(page.getByText(/remotely/i).first()).toBeVisible();
+});
+
 test("home links to the business page from nav and from the companies section", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/en");
   await page
     .getByRole("navigation", { name: "Main" })
-    .getByRole("link", { name: /wdrożenia ai/i })
+    .getByRole("link", { name: /ai for business/i })
     .click();
-  await expect(page).toHaveURL(/\/wdrozenia-ai$/);
+  await expect(page).toHaveURL(/\/en\/ai-implementation$/);
+
+  await page.goto("/pl");
+  await page.getByRole("link", { name: /wdrożenia ai w firmach/i }).click();
+  await expect(page).toHaveURL(/\/pl\/wdrozenia-ai$/);
 });

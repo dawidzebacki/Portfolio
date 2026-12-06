@@ -1,5 +1,8 @@
-import { home } from "@content/home";
-import { profile } from "@content/profile";
+import { getHome } from "@content/home";
+import { getProfile } from "@content/profile";
+import type { Locale } from "@/lib/i18n/config";
+import { dictionaries } from "@/lib/i18n/dictionaries";
+import { localePath } from "@/lib/i18n/paths";
 import { ButtonLink } from "./button-link";
 
 // One continuous line that overshoots its start, like a reviewer circling a word.
@@ -7,8 +10,11 @@ const LOOP =
   "M14,36 C4,14 96,2 150,8 C206,14 214,46 140,56 C70,64 10,52 12,30 C14,14 70,4 120,6";
 const ARROW = "M6,26 C6,12 14,6 28,4 M28,4 L21,2 M28,4 L24,10";
 
-export function Hero() {
-  const cvHref = `mailto:${profile.email}?subject=${encodeURIComponent("CV request")}`;
+export function Hero({ locale }: { locale: Locale }) {
+  const home = getHome(locale);
+  const profile = getProfile(locale);
+  const dict = dictionaries[locale];
+  const cvHref = `mailto:${profile.email}?subject=${encodeURIComponent(dict.cvSubject)}`;
   return (
     <section
       aria-labelledby="hero-title"
@@ -68,10 +74,10 @@ export function Hero() {
         {home.lede.after}
       </p>
       <div className="flex flex-wrap gap-3">
-        <ButtonLink href="/projects" variant="primary">
-          View projects
+        <ButtonLink href={localePath(locale, "projects")} variant="primary">
+          {dict.buttons.viewProjects}
         </ButtonLink>
-        <ButtonLink href={cvHref}>Request CV</ButtonLink>
+        <ButtonLink href={cvHref}>{dict.buttons.requestCv}</ButtonLink>
       </div>
     </section>
   );

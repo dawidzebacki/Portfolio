@@ -52,14 +52,19 @@ Sprawdź aktualne wersje paczek przed instalacją. Nie dodawaj bibliotek UI (sha
 ## 5. Mapa strony
 
 ```
-/                    Strona główna
-/projects            Lista case study
-/projects/[slug]     Case study (MDX)
-/videos              Wybrane odcinki Człowieka in the Loop
-/wdrozenia-ai        Strona PL dla firm spoza IT (wdrożenia AI, B2B, cała Polska)
-/uses                (opcjonalnie) mój setup: Claude Code, MCP, edytor, sprzęt
-/404                 Własna strona błędu
+/                         Przekierowanie do /en lub /pl (Accept-Language)
+/{en,pl}                  Strona główna
+/{en,pl}/projects         Lista case study
+/{en,pl}/projects/[slug]  Case study (MDX, osobny plik na język)
+/{en,pl}/videos           Wybrane odcinki Człowieka in the Loop
+/en/ai-implementation     Wdrożenia AI dla firm (EN: głównie Polska na miejscu, reszta zdalnie)
+/pl/wdrozenia-ai          Wdrożenia AI dla firm spoza IT (B2B, cała Polska)
+/uses                     (opcjonalnie) mój setup: Claude Code, MCP, edytor, sprzęt
+404                       Własna strona błędu (dwujęzyczna)
 ```
+
+Ton tekstów: luźny, krótkie zdania, autoironia, puenta na końcu (filtr stylu
+Dawida). Poważniej tylko tam, gdzie trzeba: cennik, dane, człowiek w pętli.
 
 ### Strona główna (kolejność sekcji)
 

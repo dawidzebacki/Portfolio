@@ -1,0 +1,59 @@
+---
+title: PR Analyzer
+slug: pr-analyzer
+summary: "Dashboard, który ocenia pull requesty z GitHuba przy pomocy LLM i sprawdza na 40 prawdziwych PR-ach, ile mu można ufać."
+role: "Autor, solo"
+stack:
+  - Next.js 16
+  - React 19
+  - TypeScript
+  - Zod
+  - TanStack Query
+  - Recharts
+  - Storybook
+  - Vitest
+  - Playwright
+period: "2026"
+status: live
+links:
+  demo: "https://dawidzebacki-pr-analyzer.vercel.app/"
+  repo: "https://github.com/dawidzebacki/PR-Analyzer"
+order: 1
+featured: true
+---
+
+{/* DRAFT: fakty z CV Dawida. Wszystko oznaczone TODO(dawid) czeka na niego. */}
+
+## Problem
+
+Zaczęło się w kwietniu 2026 jako zadanie rekrutacyjne: ocenić pull requesty z repozytorium na GitHubie przy pomocy LLM. Zostałem przy projekcie, bo problem jest też mój. W swoich projektach nikt nie robi mi review, więc PR-y wpadały na główną gałąź, jak leciały. Chciałem recenzenta, który działa według zasad, które sam ustawię. A przy okazji dobrze było zbudować od zera prawdziwy produkt z AI.
+
+## Moja rola
+
+Zrobiłem go sam, od początku do końca: pomysł, interfejs, integrację z LLM i system ewaluacji. Pierwszą wersję zbudowałem w kwietniu 2026, a w grudniu dorzuciłem bramkę z ewaluacją do CI, więc każda zmiana jest mierzona na tych 40 PR-ach.
+
+## Kluczowe decyzje
+
+- **Interfejs LLM niezależny od dostawcy.** Aplikacja nie wie, który model odpowiada. Dziś to `gpt-oss-120b` na Groq i można go zmienić bez ruszania reszty.
+- **Nigdy nie ufać surowej odpowiedzi modelu.** Każda odpowiedź przechodzi walidację Zod, a przy błędzie jest ponowna próba z naprawą.
+- **Wersjonowane prompty.** Każdy przebieg ewaluacji ma przypisany dokładny prompt, więc zmiana wyników ma widoczną przyczynę.
+- **Najpierw ewaluacja, potem wiara.** Zanim cokolwiek powiem o jakości, harness puszcza analizator na 40 prawdziwych pull requestach.
+
+## Wynik
+
+Na 40 prawdziwych pull requestach (60 wywołań):
+
+- **100%** odpowiedzi przeszło walidację schematu.
+- Opóźnienie **p50 1,1 s**, **p95 2,0 s**.
+- Około **0,001 $** za PR.
+
+Jedno uczciwe zastrzeżenie, które jest też w README repo: oczekiwane zakresy ocen w zbiorze 40 PR-ów to moje własne szkice, których nikt nie zrecenzował. Dokładność mierzy więc zgodność z moimi szkicami, a nie z ludzkim osądem. Najsłabiej wypada wpływ (Impact): mieści się w oczekiwanym zakresie w 40% PR-ów, a w 24 na 40 jest powyżej. Nie wiem jeszcze, czy to model jest łaskawy, czy moje szkice są surowe.
+
+## Czego się nauczyłem
+
+TODO(dawid): 2-3 szczere zdania.
+
+## Linki
+
+- [Demo na żywo](https://dawidzebacki-pr-analyzer.vercel.app/)
+- [Kod źródłowy](https://github.com/dawidzebacki/PR-Analyzer)

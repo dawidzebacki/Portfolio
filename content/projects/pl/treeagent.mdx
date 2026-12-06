@@ -1,0 +1,51 @@
+---
+title: TreeAgent
+slug: treeagent
+summary: "Aplikacja do inspekcji i inwentaryzacji drzew dla arborystów, spółdzielni mieszkaniowych i gmin."
+role: "Wczesny inżynier: dane GIS i geoportali, mapy, pierwsze wersje aplikacji"
+stack:
+  - React
+  - Vite
+  - PWA
+  - Capacitor
+  - NestJS
+  - AWS
+period: "2023–2025" # TODO(dawid): confirm the start year (you said "probably 2023")
+status: live
+links:
+  demo: "https://treeagent.pro/"
+order: 2
+featured: true
+---
+
+{/* DRAFT: fakty od Dawida. Wszystko oznaczone TODO(dawid) czeka na niego. */}
+
+## Problem
+
+Arboryści, spółdzielnie mieszkaniowe i gminy muszą kontrolować drzewa i prowadzić ich inwentarz. Narzędzi do zarządzania obszarami jest sporo, ale prawie żadne nie śledzi pojedynczych drzew razem z harmonogramem prac. A te, które są, bywają stare, toporne i nieintuicyjne.
+
+## Moja rola
+
+Byłem od początku, w małym zespole: backendowiec i DevOps, arborysta, który znał branżę, i ja. Później doszedł drugi frontendowiec i osoba od marketingu.
+
+Zacząłem od połączeń GIS i geoportali oraz pracy na mapach. Potem zbudowałem pierwsze wersje aplikacji: formularze, projekty, logowanie i inne moduły. Produkt mocno urósł (mapa, warstwy, harmonogram, kolejne formularze), a ja dalej robiłem formularze i wszystko, co pochodziło z polskich geoportali publicznych (działki, uzbrojenie podziemne).
+
+Odszedłem w 2025, bo projekt zabierał więcej czasu, niż mogłem mu dać. Projekt trwa dalej i działa.
+
+## Kluczowe decyzje
+
+- **Ekspert z branży w pętli.** Arborysta regularnie zgłaszał, co jest źle albo czego brakuje, i poprawialiśmy aplikację. Produkt szedł za tym, jak praca wygląda naprawdę, a nie jak ją sobie wyobrażaliśmy.
+- **Dane z geoportali jako surowiec.** Najtrudniej było dobrze pobrać dane z publicznych geoportali i przerobić je na własny model, żeby dało się je czytelnie pokazać na mapie.
+- **PWA w Reakcie opakowana Capacitorem.** Arboryści oznaczają drzewa w terenie, więc aplikacja potrzebuje aparatu i GPS-u telefonu, których zwykła aplikacja webowa nie daje.
+
+## Wynik
+
+TreeAgent działa i jest w becie.
+
+## Czego się nauczyłem
+
+W produkcie z mapą trudne są dane, a nie mapa: pobranie ich, wyczyszczenie i uczynienie czytelnymi kosztowało więcej wysiłku niż samo rysowanie. A ekspert z branży o jedną wiadomość stąd zmienia wszystko, bo feedback z prawdziwej pracy bije każde założenie. TODO(dawid): dopisz albo zamień na to, co naprawdę z tego wyniosłeś.
+
+## Linki
+
+- [treeagent.pro](https://treeagent.pro/)

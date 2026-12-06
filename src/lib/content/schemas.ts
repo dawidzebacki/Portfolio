@@ -60,7 +60,8 @@ export const homeSchema = z.object({
         text: z.string().min(1),
         proof: z.object({
           label: z.string().min(1),
-          href: z.string().startsWith("/"),
+          route: z.literal("projects"),
+          slug: z.string().min(1),
         }),
       }),
     )
@@ -74,6 +75,22 @@ export const businessSchema = z.object({
   // Calendly (or similar) link; while undefined the CTA opens an e-mail instead.
   bookingUrl: z.url().optional(),
   mailSubject: z.string().min(1),
+  metaDescription: z.string().min(1),
+  ui: z.object({
+    cta: z.string().min(1), // booking button label
+    contactText: z.string().min(1),
+    serviceType: z.string().min(1),
+    labels: z.object({
+      examples: z.string(),
+      steps: z.string(),
+      pricing: z.string(),
+      human: z.string(),
+      data: z.string(),
+      about: z.string(),
+      faq: z.string(),
+      contact: z.string(),
+    }),
+  }),
   title: z.string().min(1),
   lede: z.string().min(1),
   examples: z.array(z.object({ title: z.string(), text: z.string() })).min(1),

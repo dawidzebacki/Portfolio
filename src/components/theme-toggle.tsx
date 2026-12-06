@@ -6,6 +6,11 @@ type Theme = "system" | "light" | "dark";
 
 const order: Theme[] = ["system", "light", "dark"];
 
+type Labels = {
+  label: string;
+  switchTo: string;
+} & Record<Theme, string>;
+
 function subscribe(callback: () => void) {
   window.addEventListener("themechange", callback);
   window.addEventListener("storage", callback);
@@ -28,7 +33,7 @@ function getServerSnapshot(): Theme {
   return "system";
 }
 
-export function ThemeToggle() {
+export function ThemeToggle({ labels }: { labels: Labels }) {
   const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const next = order[(order.indexOf(theme) + 1) % order.length];
 
@@ -44,10 +49,10 @@ export function ThemeToggle() {
     <button
       type="button"
       onClick={cycle}
-      aria-label={`Theme: ${theme}. Switch to ${next}.`}
+      aria-label={`${labels.label}: ${labels[theme]}. ${labels.switchTo} ${labels[next]}.`}
       className="border-control text-label hover:bg-muted rounded-sm border px-3 py-1.5 font-mono"
     >
-      {theme}
+      {labels[theme]}
     </button>
   );
 }

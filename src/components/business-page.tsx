@@ -1,57 +1,51 @@
-import type { Metadata } from "next";
-import { business } from "@content/business";
-import { profile } from "@content/profile";
-import { ButtonLink } from "@/components/button-link";
-import { Section } from "@/components/section";
+import { getBusiness } from "@content/business";
+import { getProfile } from "@content/profile";
+import type { Locale } from "@/lib/i18n/config";
+import { localePath } from "@/lib/i18n/paths";
 import { toJsonLd } from "@/lib/json-ld";
 import { site } from "@/lib/site";
+import { ButtonLink } from "./button-link";
+import { Section } from "./section";
 
-export const metadata: Metadata = {
-  title: "Wdrożenia AI w firmach",
-  description:
-    "Wdrożenia AI w firmach bez działu IT: maile, dokumenty, przypominajki, raporty. Bezpłatna rozmowa, audyt, wdrożenie i opieka. Dawid Zębacki, cała Polska, B2B.",
-  alternates: { canonical: "/wdrozenia-ai" },
-};
-
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Service",
-      name: business.title,
-      serviceType: "Wdrożenia AI i automatyzacja procesów w firmach",
-      areaServed: { "@type": "Country", name: "Polska" },
-      inLanguage: "pl",
-      provider: {
-        "@type": "Person",
-        name: profile.name,
-        url: site.url,
+export function BusinessPage({ locale }: { locale: Locale }) {
+  const business = getBusiness(locale);
+  const profile = getProfile(locale);
+  const t = business.ui;
+  const url = `${site.url}${localePath(locale, "business")}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        name: business.title,
+        serviceType: t.serviceType,
+        areaServed: { "@type": "Country", name: "Poland" },
+        inLanguage: locale,
+        provider: { "@type": "Person", name: profile.name, url: site.url },
+        url,
       },
-      url: `${site.url}/wdrozenia-ai`,
-    },
-    {
-      "@type": "FAQPage",
-      mainEntity: business.faq.map((item) => ({
-        "@type": "Question",
-        name: item.q,
-        acceptedAnswer: { "@type": "Answer", text: item.a },
-      })),
-    },
-  ],
-};
+      {
+        "@type": "FAQPage",
+        inLanguage: locale,
+        mainEntity: business.faq.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: { "@type": "Answer", text: item.a },
+        })),
+      },
+    ],
+  };
 
-// The first sentence of `business.human` gets the highlighter.
-const firstStop = business.human.indexOf(".") + 1;
-const humanLead = business.human.slice(0, firstStop);
-const humanRest = business.human.slice(firstStop);
-
-export default function BusinessPage() {
+  // The first sentence of `business.human` gets the highlighter.
+  const firstStop = business.human.indexOf(".") + 1;
+  const humanLead = business.human.slice(0, firstStop);
+  const humanRest = business.human.slice(firstStop);
   const ctaHref =
     business.bookingUrl ??
     `mailto:${profile.email}?subject=${encodeURIComponent(business.mailSubject)}`;
 
   return (
-    <div lang="pl">
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }}
@@ -72,7 +66,7 @@ export default function BusinessPage() {
         </p>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
           <ButtonLink href={ctaHref} variant="primary">
-            Umów bezpłatną rozmowę
+            {t.cta}
           </ButtonLink>
           <a
             href={`mailto:${profile.email}`}
@@ -83,7 +77,7 @@ export default function BusinessPage() {
         </div>
       </section>
 
-      <Section id="przyklady" label="z czym mogę pomóc">
+      <Section id="examples" label={t.labels.examples}>
         <ul>
           {business.examples.map((item) => (
             <li
@@ -100,7 +94,7 @@ export default function BusinessPage() {
         <p className="mt-6">{business.examplesNote}</p>
       </Section>
 
-      <Section id="wspolpraca" label="jak wygląda współpraca">
+      <Section id="steps" label={t.labels.steps}>
         <ol>
           {business.steps.map((step, i) => (
             <li
@@ -124,7 +118,7 @@ export default function BusinessPage() {
         </ol>
       </Section>
 
-      <Section id="koszt" label="ile to kosztuje">
+      <Section id="pricing" label={t.labels.pricing}>
         {business.pricing.map((p) => (
           <p key={p} className="mb-4 last:mb-0">
             {p}
@@ -132,14 +126,14 @@ export default function BusinessPage() {
         ))}
       </Section>
 
-      <Section id="czlowiek" label="człowiek w pętli">
+      <Section id="human" label={t.labels.human}>
         <p>
           <span className="marker">{humanLead}</span>
           {humanRest}
         </p>
       </Section>
 
-      <Section id="dane" label="bezpieczeństwo danych">
+      <Section id="data" label={t.labels.data}>
         {business.data.map((p) => (
           <p key={p} className="mb-4 last:mb-0">
             {p}
@@ -147,7 +141,7 @@ export default function BusinessPage() {
         ))}
       </Section>
 
-      <Section id="o-mnie" label="kim jestem">
+      <Section id="about" label={t.labels.about}>
         {business.about.map((p) => (
           <p key={p} className="mb-4 last:mb-0">
             {p}
@@ -155,7 +149,7 @@ export default function BusinessPage() {
         ))}
       </Section>
 
-      <Section id="pytania" label="pytania">
+      <Section id="faq" label={t.labels.faq}>
         <dl>
           {business.faq.map((item) => (
             <div
@@ -171,13 +165,10 @@ export default function BusinessPage() {
         </dl>
       </Section>
 
-      <Section id="kontakt-firmy" label="kontakt">
-        <p className="mb-5">
-          Najprostszy pierwszy krok to bezpłatna rozmowa. Opowiedz, co Was
-          męczy, a ja powiem, czy i jak mogę pomóc.
-        </p>
+      <Section id="contact-business" label={t.labels.contact}>
+        <p className="mb-5">{t.contactText}</p>
         <ButtonLink href={ctaHref} variant="primary">
-          Umów bezpłatną rozmowę
+          {t.cta}
         </ButtonLink>
       </Section>
     </div>

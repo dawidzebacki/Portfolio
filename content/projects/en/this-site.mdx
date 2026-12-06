@@ -31,7 +31,7 @@ I wrote the plan (`PLAN.md`) and made the decisions. Claude Code wrote the code,
 ## Key decisions
 
 - **Content in MDX files, no CMS.** Frontmatter is validated with Zod, so the build fails when a field is missing instead of shipping a half-empty page.
-- **Server Components by default.** `"use client"` only where state or events need it (so far: the theme toggle).
+- **Server Components by default.** `"use client"` only where state or events need it (so far: the theme toggle and the language switcher).
 - **One phase at a time.** After each phase the agent stops, shows what it did and lists what it needs from me.
 - **No UI library.** Tailwind and a handful of components.
 

@@ -4,9 +4,10 @@
       "startServerCommand": "pnpm start -p 3101",
       "startServerReadyPattern": "Ready",
       "url": [
-        "http://localhost:3101/",
-        "http://localhost:3101/projects/pr-analyzer",
-        "http://localhost:3101/wdrozenia-ai"
+        "http://localhost:3101/en",
+        "http://localhost:3101/en/projects/pr-analyzer",
+        "http://localhost:3101/pl",
+        "http://localhost:3101/pl/wdrozenia-ai"
       ],
       "numberOfRuns": 3,
       "settings": {
