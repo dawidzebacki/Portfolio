@@ -2,7 +2,7 @@
 title: TreeAgent
 slug: treeagent
 summary: "A tree inspection and inventory app for arborists, housing cooperatives and municipalities."
-role: "Founding team member: product research, early app versions, geoportal integrations"
+role: "Early engineer: GIS and geoportal data, maps, first app versions"
 stack:
   - React
   - Vite
@@ -10,7 +10,7 @@ stack:
   - Capacitor
   - NestJS
   - AWS
-period: "TODO(dawid): year"
+period: "TODO(dawid): start year, until late 2025"
 status: live
 links:
   demo: "https://treeagent.pro/"
@@ -18,33 +18,33 @@ order: 2
 featured: true
 ---
 
-{/* DRAFT: facts come from Dawid's CV. Anything marked TODO(dawid) still needs him. */}
+{/* DRAFT: facts come from Dawid. Anything marked TODO(dawid) still needs him. */}
 
 ## Problem
 
 Arborists, housing cooperatives and municipalities need to inspect trees and keep an inventory of them. There are plenty of tools that manage areas, but almost none that track individual trees together with a maintenance schedule. The ones that exist tend to be old, clunky and unintuitive.
 
-An arborist advised the team all the way, so the product followed how the work is really done.
-
 ## My role
 
-I was there from the start. I collected information on how the work is done and what hurts in the industry, worked on the early version of the app, checked the connections to Polish public geoportals (land parcels and underground utilities) and built the first versions of the app. All of it next to my main job.
+I was there from the start, in a small team: a backend and DevOps engineer, an arborist who knew the domain, and me. A second frontend developer and a marketing person joined later.
 
-I have since stepped back from the project: it took more time than I could give it. It continues, and there is interest from potential customers.
+I started with the GIS and geoportal connections and the work on maps. Then I built the first versions of the app: forms, projects, login and the other modules. The product grew a lot after that (map, layers, schedule, more forms), and I kept building the forms and everything that came from the Polish public geoportals (land parcels, underground utilities).
+
+I left about a year ago, because the project took more time than I could give it. It continues, and it works. TODO(dawid): confirm you want to say this publicly.
 
 ## Key decisions
 
-- **Talk to the industry before writing code.** The pains of arborists and municipalities, and an arborist advising along the way, shaped what the app does.
+- **Keep the domain expert in the loop.** The arborist regularly reported what was wrong or missing, and we fixed the app. The product followed how the work is really done, not how we imagined it.
+- **Treat geoportal data as raw material.** The hardest part was fetching good data from the public geoportals and turning it into our own model, so it can be shown clearly on a map.
 - **A React PWA wrapped with Capacitor.** Arborists mark trees in the field, so the app needs the phone's camera and GPS, which a plain web app does not give.
-- **Check the geoportal connections early.** Public land-parcel and utility data is a core feature, so I verified that those integrations work before building on them.
 
 ## Result
 
-TODO(dawid): users, inspections, trees in the system, or what you can honestly say.
+TreeAgent works and is in beta. TODO(dawid): what you can honestly say about users and customers (inspections, trees in the system, first customers).
 
 ## What I learned
 
-TODO(dawid): 2–3 honest sentences.
+In a map product the hard part is the data, not the map: getting it, cleaning it and making it readable took more effort than drawing it. And having a domain expert one message away changes everything, because feedback from real work beats any assumption. TODO(dawid): add or replace with what you really took from it.
 
 ## Links
 
