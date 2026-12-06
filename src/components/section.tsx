@@ -20,16 +20,33 @@ export function Section({
   band?: boolean;
   gap?: keyof typeof space;
 }) {
+  // On wide screens the label hangs in a left margin like a note in the
+  // margin of a printed draft, underlined with one pen stroke. On narrow
+  // screens it sits above the content.
   const inner = (
-    <>
+    <div className="lg:grid lg:grid-cols-[10rem_minmax(0,1fr)] lg:gap-x-8">
       <h2
         id={`${id}-title`}
-        className="text-label text-subtle mb-6 font-mono font-normal"
+        className="text-label text-subtle mb-6 font-mono font-normal lg:sticky lg:top-6 lg:mb-0 lg:self-start"
       >
-        <span aria-hidden="true">{"//"}</span> {label}
+        {label}
+        <svg
+          viewBox="0 0 48 8"
+          aria-hidden="true"
+          className="mt-1.5 block h-2 w-12 overflow-visible"
+        >
+          <path
+            d="M2,5 C9,1 16,8 25,4 S40,2 46,5"
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
       </h2>
       <div className={wide ? undefined : "max-w-content"}>{children}</div>
-    </>
+    </div>
   );
 
   if (band) {

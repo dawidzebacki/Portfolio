@@ -30,7 +30,7 @@ const en = {
     "in-progress": "… in progress",
     archived: "archived",
   },
-  buttons: { viewProjects: "View projects", requestCv: "Request CV" },
+  buttons: { viewProjects: "View projects", requestCv: "Request CV by e-mail" },
   cvSubject: "CV request",
   sections: {
     fit: "where i fit",
@@ -114,7 +114,10 @@ const pl: Dictionary = {
     "in-progress": "… w budowie",
     archived: "archiwum",
   },
-  buttons: { viewProjects: "Zobacz projekty", requestCv: "Poproś o CV" },
+  buttons: {
+    viewProjects: "Zobacz projekty",
+    requestCv: "Poproś o CV e-mailem",
+  },
   cvSubject: "Prośba o CV",
   sections: {
     fit: "gdzie pasuję",

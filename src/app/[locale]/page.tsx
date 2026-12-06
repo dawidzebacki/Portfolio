@@ -55,7 +55,7 @@ export default async function Home({
           {home.fit.map((item) => (
             <li
               key={item.id}
-              className="border-border border-t py-6 md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:gap-x-8"
+              className="border-border border-t py-6 md:grid md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-8"
             >
               <h3 className="text-title font-medium tracking-tight">
                 {item.title}

@@ -21,8 +21,21 @@ export function Hero({ locale }: { locale: Locale }) {
       aria-labelledby="hero-title"
       className="max-w-page mx-auto px-4 pt-14 pb-24 sm:pt-24"
     >
-      <p className="text-label text-subtle border-border mb-8 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono">
-        <span aria-hidden="true" className="bg-accent size-2 rounded-full" />
+      <p className="text-label text-subtle mb-8 inline-flex items-center gap-2.5 font-mono">
+        <svg
+          viewBox="0 0 18 14"
+          aria-hidden="true"
+          className="h-3.5 w-[18px] flex-none overflow-visible"
+        >
+          <path
+            d="M2,8 C4,9 6,11 7,12.5 C9,7 12,3 16,1"
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
         {profile.availability}
       </p>
       <h1
@@ -84,7 +97,12 @@ export function Hero({ locale }: { locale: Locale }) {
         <ButtonLink href={localePath(locale, "projects")} variant="primary">
           {dict.buttons.viewProjects}
         </ButtonLink>
-        <ButtonLink href={cvHref}>{dict.buttons.requestCv}</ButtonLink>
+        <a
+          href={cvHref}
+          className="link text-label inline-flex min-h-11 items-center px-2 font-mono"
+        >
+          {dict.buttons.requestCv} →
+        </a>
       </div>
       <p className="text-label text-subtle mt-8 font-mono">
         {dict.home.heroHintText}{" "}
