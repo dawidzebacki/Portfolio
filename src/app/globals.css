@@ -112,11 +112,39 @@ body {
   padding: 0 0.125rem;
 }
 
+/* The one motion on the site: the pen draws the loop once, then the margin
+   note fades in. Without animation support the loop is simply drawn. */
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes note-in {
+  from {
+    opacity: 0;
+    translate: -4px 2px;
+  }
+}
+.loop-draw {
+  stroke-dasharray: 1;
+  animation: draw 750ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
+}
+.note-in {
+  animation: note-in 450ms cubic-bezier(0.22, 1, 0.36, 1) 850ms both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+  }
+  .loop-draw,
+  .note-in {
+    animation: none;
   }
 }

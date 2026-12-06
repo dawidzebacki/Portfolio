@@ -53,6 +53,8 @@ export function Hero({ locale }: { locale: Locale }) {
           >
             <path
               d={LOOP}
+              pathLength={1}
+              className="loop-draw"
               fill="none"
               stroke="var(--accent)"
               strokeWidth="2.6"
@@ -63,7 +65,7 @@ export function Hero({ locale }: { locale: Locale }) {
           </svg>
           <span
             aria-hidden="true"
-            className="text-label text-accent-text absolute top-[118%] left-[6%] hidden items-start gap-1.5 font-mono font-normal whitespace-nowrap not-italic sm:flex"
+            className="note-in text-label text-accent-text absolute top-[118%] left-[6%] hidden items-start gap-1.5 font-mono font-normal whitespace-nowrap not-italic sm:flex"
           >
             <svg
               viewBox="0 0 34 30"
