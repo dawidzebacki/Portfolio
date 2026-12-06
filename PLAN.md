@@ -104,7 +104,7 @@ Szablon każdego case study: **Problem → Moja rola → Kluczowe decyzje (2–4
 
 | Projekt | Status | Uwagi |
 | --- | --- | --- |
-| PR Analyzer | live | Ewaluacja na 40 prawdziwych PR-ach (odcinek 3). Liczby wpisuje Dawid. |
+| PR Analyzer | live | Ewaluacja na 40 prawdziwych PR-ach (bez odcinka; odcinki będą o narzędziu FPL). Liczby z README repo. |
 | TreeAgent | live | Opis i liczby wpisuje Dawid. |
 | Ta strona | live | Case study „zbudowana z agentem”: stack, Lighthouse, czas budowy. |
 | Agent FPL | in-progress | Dodać po odcinku 7 (koniec stycznia). W v1 pominąć albo karta „w budowie”. |
