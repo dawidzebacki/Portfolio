@@ -2,40 +2,102 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Placeholder tokens; the real palette is chosen in phase 2. */
+/*
+  Design tokens: direction C1 "Redline".
+  Cool paper and ink, one vermilion accent used like a reviewer's red pen
+  (loop, marker, rules, focus). Semantic names so components never use raw hex.
+  Contrast (WCAG): text pairs >= 5.5:1; --control (UI borders) >= 3.6:1.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --muted: #f4f4f5;
-  --subtle: #52525b;
-  --border: #e4e4e7;
+  --background: #f4f5f3;
+  --foreground: #121315;
+  --subtle: #575b57; /* secondary text, 6.3:1 */
+  --muted: #eaece8; /* quiet surfaces */
+  --border: #d8dad5; /* decorative hairlines */
+  --control: #7b807b; /* borders of interactive controls, 3.7:1 */
+  --accent: #e8391d; /* strokes, rules, markers (decorative, not text) */
+  --accent-text: #bd2810; /* accent as text or button fill, 5.5:1 */
+  --mark: rgb(232 57 29 / 0.2); /* highlighter behind text */
+  --on-accent: #ffffff;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --muted: #18181b;
-  --subtle: #a1a1aa;
-  --border: #27272a;
+  --background: #0f1011;
+  --foreground: #ecebe8;
+  --subtle: #a2a39d;
+  --muted: #18191b;
+  --border: #27292a;
+  --control: #7f827d;
+  --accent: #ff6a4d;
+  --accent-text: #ff7d63;
+  --mark: rgb(255 106 77 / 0.28);
+  --on-accent: #0f1011;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
   --color-subtle: var(--subtle);
+  --color-muted: var(--muted);
   --color-border: var(--border);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-control: var(--control);
+  --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-mark: var(--mark);
+  --color-on-accent: var(--on-accent);
+
+  /* Two faces only: Newsreader (headline and prose) and Fragment Mono (UI). */
+  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-mono: var(--font-fragment-mono), ui-monospace, monospace;
+
+  /* Type scale */
+  --text-display: clamp(2.5rem, 1.6rem + 3.6vw, 3.5rem);
+  --text-display--line-height: 1.04;
+  --text-display--letter-spacing: -0.025em;
+  --text-title: 1.5rem;
+  --text-title--line-height: 1.25;
+  --text-lede: 1.375rem;
+  --text-lede--line-height: 1.5;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.6;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.4;
+
+  /* Reading width: about 70 characters of body text */
+  --container-content: 42rem;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
+  font-family: var(--font-serif);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
 }
 
+/* Accent focus ring; stays visible in both themes (3.8:1 and 6.7:1 on the page). */
 :focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Highlighter behind a phrase. Text colour stays the foreground. */
+.marker {
+  background: linear-gradient(
+    transparent 58%,
+    var(--mark) 58%,
+    var(--mark) 92%,
+    transparent 92%
+  );
+  padding: 0 0.125rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
