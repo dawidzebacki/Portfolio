@@ -6,6 +6,7 @@ import { LiteYouTube } from "@/components/lite-youtube";
 export const metadata: Metadata = {
   title: "Videos",
   description: "Episodes of Człowiek in the Loop: AI and working with agents.",
+  alternates: { canonical: "/videos" },
 };
 
 export default function VideosPage() {

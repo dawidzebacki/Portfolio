@@ -1,7 +1,16 @@
+function resolveSiteUrl() {
+  const custom = process.env.NEXT_PUBLIC_SITE_URL;
+  if (custom) return custom.replace(/\/$/, "");
+  const vercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (vercel) return `https://${vercel}`;
+  return "http://localhost:3000";
+}
+
 export const site = {
   name: "Dawid Zębacki",
-  // TODO(dawid): final production URL once the domain is chosen (phase 6)
-  url: "https://example.com",
+  // Production URL: NEXT_PUBLIC_SITE_URL (custom domain, phase 6) wins, then the
+  // Vercel production domain, then localhost for local builds.
+  url: resolveSiteUrl(),
   nav: [
     { href: "/projects", label: "Projects" },
     { href: "/videos", label: "Videos" },

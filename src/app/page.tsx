@@ -7,6 +7,7 @@ import { LiteYouTube } from "@/components/lite-youtube";
 import { ProjectCard } from "@/components/project-card";
 import { Section } from "@/components/section";
 import { getProjects } from "@/lib/content/projects";
+import { personJsonLd, toJsonLd } from "@/lib/json-ld";
 
 export default async function Home() {
   const featured = (await getProjects()).filter((p) => p.meta.featured);
@@ -17,6 +18,10 @@ export default async function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: toJsonLd(personJsonLd) }}
+      />
       <Hero />
 
       <Section id="fit" label="where i fit">

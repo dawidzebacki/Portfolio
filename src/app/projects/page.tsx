@@ -5,6 +5,7 @@ import { getProjects } from "@/lib/content/projects";
 export const metadata: Metadata = {
   title: "Projects",
   description: "Case studies: problem, my role, key decisions and results.",
+  alternates: { canonical: "/projects" },
 };
 
 export default async function ProjectsPage() {
