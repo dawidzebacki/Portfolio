@@ -38,13 +38,13 @@ I wrote the plan (`PLAN.md`) and made the decisions. Claude Code wrote the code,
 
 ## Result
 
-Measured in the lab (production build on a local server, simulated mobile on slow 4G, three runs per page):
+Measured in the lab (on the production domain, simulated mobile on slow 4G, three runs per page):
 
 - Lighthouse **100 / 100 / 100 / 100** (performance, accessibility, best practices, SEO) on the home page and on a case study.
 - LCP about **0.94 s**, total blocking time about **40 ms**, layout shift **0**.
 - **0** WCAG 2.2 AA violations found by axe, in light and dark theme.
 - **44** end-to-end tests (each on desktop and mobile) and a Lighthouse threshold of 95 run on every pull request.
-- **33** small commits, so the whole history can be read like a story.
+- **59** small commits, so the whole history can be read like a story.
 
 {/* TODO(dawid): add the total build time. */}
 
