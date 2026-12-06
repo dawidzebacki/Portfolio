@@ -238,3 +238,14 @@ test("home links to the business page from nav and from the companies section", 
     .click();
   await expect(page).toHaveURL(/\/pl\/wdrozenia-ai$/);
 });
+
+test("footer name jumps back to the top", async ({ page }) => {
+  await page.goto("/en");
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(200);
+  await page
+    .getByRole("contentinfo")
+    .getByRole("link", { name: "Dawid Zębacki" })
+    .click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
