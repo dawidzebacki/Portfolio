@@ -1,0 +1,78 @@
+import { home } from "@content/home";
+import { profile } from "@content/profile";
+import { ButtonLink } from "./button-link";
+
+// One continuous line that overshoots its start, like a reviewer circling a word.
+const LOOP =
+  "M14,36 C4,14 96,2 150,8 C206,14 214,46 140,56 C70,64 10,52 12,30 C14,14 70,4 120,6";
+const ARROW = "M6,26 C6,12 14,6 28,4 M28,4 L21,2 M28,4 L24,10";
+
+export function Hero() {
+  const cvHref = `mailto:${profile.email}?subject=${encodeURIComponent("CV request")}`;
+  return (
+    <section
+      aria-labelledby="hero-title"
+      className="max-w-content mx-auto px-4 pt-14 pb-16 sm:pt-20"
+    >
+      <p className="text-label text-subtle border-border mb-8 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono">
+        <span aria-hidden="true" className="bg-accent size-2 rounded-full" />
+        {profile.availability}
+      </p>
+      <h1
+        id="hero-title"
+        className="text-display mb-12 font-medium text-balance sm:mb-16"
+      >
+        {home.headline.before}
+        <span className="relative inline-block whitespace-nowrap italic">
+          {home.headline.loop}
+          <svg
+            viewBox="0 0 220 64"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-[22%] -left-[14%] h-[146%] w-[128%] overflow-visible"
+          >
+            <path
+              d={LOOP}
+              fill="none"
+              stroke="var(--accent)"
+              strokeWidth="2.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          </svg>
+          <span
+            aria-hidden="true"
+            className="text-label text-accent-text absolute top-[118%] left-[6%] hidden items-start gap-1.5 font-mono font-normal whitespace-nowrap not-italic sm:flex"
+          >
+            <svg
+              viewBox="0 0 34 30"
+              className="-mt-1 h-[30px] w-[34px] flex-none overflow-visible"
+            >
+              <path
+                d={ARROW}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {home.headline.note}
+          </span>
+        </span>
+      </h1>
+      <p className="text-lede text-subtle mb-8 max-w-[44ch]">
+        {home.lede.before}
+        <span className="marker text-foreground">{home.lede.marked}</span>
+        {home.lede.after}
+      </p>
+      <div className="flex flex-wrap gap-3">
+        <ButtonLink href="/projects" variant="primary">
+          View projects
+        </ButtonLink>
+        <ButtonLink href={cvHref}>Request CV</ButtonLink>
+      </div>
+    </section>
+  );
+}
