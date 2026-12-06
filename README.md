@@ -12,8 +12,8 @@ working rules in [`CLAUDE.md`](CLAUDE.md).
 
 ## Quality
 
-Lighthouse, mobile (simulated slow 4G), production build, 3 runs each, measured
-locally on 2026-12-06 (the CI job fails below 95):
+Lighthouse, mobile (simulated slow 4G), 3 runs each, measured on the production
+domain `zebacki.pl` on 2026-12-06 (the CI job fails below 95):
 
 | Page                       | Performance | Accessibility | Best practices | SEO |
 | -------------------------- | ----------- | ------------- | -------------- | --- |
@@ -22,9 +22,8 @@ locally on 2026-12-06 (the CI job fails below 95):
 | `/pl`                      | 100         | 100           | 100            | 100 |
 | `/pl/wdrozenia-ai`         | 100         | 100           | 100            | 100 |
 
-LCP about 0.76 s, TBT under 40 ms, CLS 0. These are lab numbers from a local
-server (re-measured after the redline redesign), so the production URL can
-differ slightly. I will re-measure on the production domain.
+LCP about 0.94 s, TBT about 40 ms, CLS 0. These are lab numbers, not field
+data: a real visitor's phone and network will differ.
 
 Also checked on every PR: Prettier, ESLint, `tsc --noEmit`, Playwright smoke
 tests (every page, navigation, skip link, theme toggle, 404, no console errors)
