@@ -16,7 +16,7 @@ export default async function Image({
 }) {
   const { slug } = await params;
   const project = await getProject(slug);
-  return ogImage({
+  return await ogImage({
     eyebrow: "case study",
     title: project?.meta.title ?? "Case study",
     subtitle: project?.meta.summary,
