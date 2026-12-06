@@ -6,7 +6,12 @@ function resolveSiteUrl() {
   return "http://localhost:3000";
 }
 
+// Search engines may index the site only once the custom domain is configured
+// (NEXT_PUBLIC_SITE_URL, phase 6). Until then it is noindex.
+const indexable = Boolean(process.env.NEXT_PUBLIC_SITE_URL);
+
 export const site = {
+  indexable,
   name: "Dawid Zębacki",
   // Production URL: NEXT_PUBLIC_SITE_URL (custom domain, phase 6) wins, then the
   // Vercel production domain, then localhost for local builds.

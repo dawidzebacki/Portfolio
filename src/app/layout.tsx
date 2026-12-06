@@ -29,6 +29,9 @@ export const metadata: Metadata = {
   description:
     "Personal site of Dawid Zębacki: full-stack engineer, frontend at the core, building AI agents. Projects, videos and contact.",
   alternates: { canonical: "/" },
+  robots: site.indexable
+    ? { index: true, follow: true }
+    : { index: false, follow: false },
   openGraph: {
     type: "website",
     siteName: site.name,
