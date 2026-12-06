@@ -45,7 +45,7 @@ export function ThemeToggle() {
       type="button"
       onClick={cycle}
       aria-label={`Theme: ${theme}. Switch to ${next}.`}
-      className="border-border hover:bg-muted rounded-md border px-3 py-1.5 text-sm capitalize"
+      className="border-control text-label hover:bg-muted rounded-sm border px-3 py-1.5 font-mono"
     >
       {theme}
     </button>
