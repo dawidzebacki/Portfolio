@@ -49,46 +49,44 @@ export default async function ProjectPage({ params }: Props) {
   ].filter((l): l is { label: string; href: string } => Boolean(l));
 
   return (
-    <article className="max-w-content mx-auto px-4 pt-10 pb-16">
-      <p className="text-label mb-8 font-mono">
-        <Link
-          href={localePath(locale, "projects")}
-          className="text-subtle hover:underline"
-        >
-          {t.back}
-        </Link>
-      </p>
-      <h1 className="text-display mb-4 font-medium">{meta.title}</h1>
-      <p className="text-lede text-subtle mb-8">{meta.summary}</p>
+    <article className="max-w-page mx-auto px-4 pt-10 pb-20">
+      <div className="max-w-content">
+        <p className="text-label mb-8 font-mono">
+          <Link
+            href={localePath(locale, "projects")}
+            className="text-subtle hover:underline"
+          >
+            {t.back}
+          </Link>
+        </p>
+        <h1 className="text-display mb-4 font-medium">{meta.title}</h1>
+        <p className="text-lede text-subtle mb-8">{meta.summary}</p>
 
-      <dl className="text-label border-border grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-y py-4 font-mono">
-        <dt className="text-subtle">{t.role}</dt>
-        <dd>{meta.role}</dd>
-        <dt className="text-subtle">{t.period}</dt>
-        <dd>{meta.period}</dd>
-        <dt className="text-subtle">{t.status}</dt>
-        <dd>{dict.status[meta.status]}</dd>
-        <dt className="text-subtle">{t.stack}</dt>
-        <dd>{meta.stack.join(" · ")}</dd>
-        {links.length > 0 ? (
-          <>
-            <dt className="text-subtle">{t.links}</dt>
-            <dd className="flex flex-wrap gap-x-4">
-              {links.map((l) => (
-                <a
-                  key={l.href}
-                  href={l.href}
-                  className="text-accent-text underline underline-offset-4"
-                >
-                  {l.label}
-                </a>
-              ))}
-            </dd>
-          </>
-        ) : null}
-      </dl>
+        <dl className="text-label border-border grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-y py-4 font-mono">
+          <dt className="text-subtle">{t.role}</dt>
+          <dd>{meta.role}</dd>
+          <dt className="text-subtle">{t.period}</dt>
+          <dd>{meta.period}</dd>
+          <dt className="text-subtle">{t.status}</dt>
+          <dd>{dict.status[meta.status]}</dd>
+          <dt className="text-subtle">{t.stack}</dt>
+          <dd>{meta.stack.join(" · ")}</dd>
+          {links.length > 0 ? (
+            <>
+              <dt className="text-subtle">{t.links}</dt>
+              <dd className="flex flex-wrap gap-x-4">
+                {links.map((l) => (
+                  <a key={l.href} href={l.href} className="link">
+                    {l.label}
+                  </a>
+                ))}
+              </dd>
+            </>
+          ) : null}
+        </dl>
 
-      <Content />
+        <Content />
+      </div>
     </article>
   );
 }

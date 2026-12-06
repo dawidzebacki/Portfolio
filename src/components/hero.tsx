@@ -1,5 +1,6 @@
 import { getHome } from "@content/home";
 import { getProfile } from "@content/profile";
+import Link from "next/link";
 import type { Locale } from "@/lib/i18n/config";
 import { dictionaries } from "@/lib/i18n/dictionaries";
 import { localePath } from "@/lib/i18n/paths";
@@ -18,7 +19,7 @@ export function Hero({ locale }: { locale: Locale }) {
   return (
     <section
       aria-labelledby="hero-title"
-      className="max-w-content mx-auto px-4 pt-14 pb-16 sm:pt-20"
+      className="max-w-page mx-auto px-4 pt-14 pb-24 sm:pt-24"
     >
       <p className="text-label text-subtle border-border mb-8 inline-flex items-center gap-2 rounded-full border px-3 py-1 font-mono">
         <span aria-hidden="true" className="bg-accent size-2 rounded-full" />
@@ -26,7 +27,7 @@ export function Hero({ locale }: { locale: Locale }) {
       </p>
       <h1
         id="hero-title"
-        className="text-display mb-4 font-medium text-balance sm:mb-16"
+        className="text-hero mb-4 max-w-[13em] font-medium text-balance sm:mb-20"
       >
         {home.headline.before}
         <span className="relative inline-block whitespace-nowrap italic">
@@ -74,7 +75,7 @@ export function Hero({ locale }: { locale: Locale }) {
       >
         ↑ {home.headline.note}
       </p>
-      <p className="text-lede text-subtle mb-8 max-w-[44ch]">
+      <p className="text-lede text-subtle mb-8 max-w-[40ch]">
         {home.lede.before}
         <span className="marker text-foreground">{home.lede.marked}</span>
         {home.lede.after}
@@ -85,6 +86,15 @@ export function Hero({ locale }: { locale: Locale }) {
         </ButtonLink>
         <ButtonLink href={cvHref}>{dict.buttons.requestCv}</ButtonLink>
       </div>
+      <p className="text-label text-subtle mt-8 font-mono">
+        {dict.home.heroHintText}{" "}
+        <Link
+          href={localePath(locale, "business")}
+          className="link text-foreground inline-block py-1.5"
+        >
+          {dict.home.heroHintLink} →
+        </Link>
+      </p>
     </section>
   );
 }

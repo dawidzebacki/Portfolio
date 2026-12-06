@@ -53,11 +53,11 @@ export function BusinessPage({ locale }: { locale: Locale }) {
 
       <section
         aria-labelledby="biz-title"
-        className="max-w-content mx-auto px-4 pt-14 pb-16 sm:pt-20"
+        className="max-w-page mx-auto px-4 pt-14 pb-20 sm:pt-20"
       >
         <h1
           id="biz-title"
-          className="text-display mb-6 font-medium text-balance"
+          className="text-display mb-6 max-w-[16em] font-medium text-balance"
         >
           {business.title}
         </h1>
@@ -70,7 +70,7 @@ export function BusinessPage({ locale }: { locale: Locale }) {
           </ButtonLink>
           <a
             href={`mailto:${profile.email}`}
-            className="text-label text-accent-text font-mono underline underline-offset-4"
+            className="link text-label font-mono"
           >
             {profile.email}
           </a>
@@ -107,7 +107,7 @@ export function BusinessPage({ locale }: { locale: Locale }) {
               <div>
                 <h3 className="text-title font-medium tracking-tight">
                   {step.title}{" "}
-                  <span className="text-label text-accent-text font-mono font-normal">
+                  <span className="text-label text-subtle font-mono font-normal">
                     {step.tag}
                   </span>
                 </h3>

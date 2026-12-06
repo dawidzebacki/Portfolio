@@ -4,38 +4,34 @@ import type { Locale } from "@/lib/i18n/config";
 import { dictionaries } from "@/lib/i18n/dictionaries";
 import { localePath } from "@/lib/i18n/paths";
 
+// Projects are the evidence, so they get their own, larger treatment: a big
+// serif title, the summary beside it on wide screens, and the stack as a
+// plain line. Status shows only when it is not "live" (it would add nothing).
 export function ProjectCard({
   project,
-  index,
   locale,
 }: {
   project: Project;
-  index: number;
   locale: Locale;
 }) {
-  const statusLabel = dictionaries[locale].status;
+  const status = dictionaries[locale].status;
   return (
-    <li className="border-border group first:before:bg-accent relative grid grid-cols-[2rem_1fr_auto] items-baseline gap-x-3 border-t py-5 pl-3 first:before:absolute first:before:inset-y-0 first:before:left-0 first:before:w-[3px]">
-      <span className="text-label text-subtle font-mono">
-        {String(index + 1).padStart(2, "0")}
-      </span>
-      <div>
-        <h3 className="text-title font-medium tracking-tight">
-          <Link
-            href={localePath(locale, "projects", project.slug)}
-            className="group-hover:underline after:absolute after:inset-0"
-          >
-            {project.title}
-          </Link>
-        </h3>
-        <p className="text-subtle mt-1">{project.summary}</p>
-        <p className="text-label text-subtle mt-2 font-mono">
+    <li className="border-border group relative border-t py-8 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:gap-x-10">
+      <h3 className="text-display font-medium tracking-tight">
+        <Link
+          href={localePath(locale, "projects", project.slug)}
+          className="group-hover:underline group-hover:decoration-[var(--accent)] group-hover:decoration-2 group-hover:underline-offset-8 after:absolute after:inset-0"
+        >
+          {project.title}
+        </Link>
+      </h3>
+      <div className="mt-3 md:mt-2">
+        <p className="text-subtle">{project.summary}</p>
+        <p className="text-label text-subtle mt-3 font-mono">
           {project.stack.slice(0, 5).join(" · ")}
+          {project.status !== "live" ? ` · ${status[project.status]}` : ""}
         </p>
       </div>
-      <span className="text-label text-accent-text font-mono whitespace-nowrap">
-        {statusLabel[project.status]}
-      </span>
     </li>
   );
 }

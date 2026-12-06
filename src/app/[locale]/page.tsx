@@ -50,53 +50,53 @@ export default async function Home({
       />
       <Hero locale={locale} />
 
-      <Section id="fit" label={dict.sections.fit}>
+      <Section id="fit" label={dict.sections.fit} wide gap="lg">
         <ul>
           {home.fit.map((item) => (
             <li
               key={item.id}
-              className="border-border border-t py-5 first:border-t-0 first:pt-0"
+              className="border-border border-t py-6 md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:gap-x-8"
             >
               <h3 className="text-title font-medium tracking-tight">
                 {item.title}
               </h3>
-              <p className="text-subtle mt-1">{item.text}</p>
-              <p className="text-label mt-2 font-mono">
-                <Link
-                  href={localePath(locale, item.proof.route, item.proof.slug)}
-                  className="text-accent-text underline-offset-4 hover:underline"
-                >
-                  → {item.proof.label}
-                </Link>
-              </p>
+              <div className="max-w-content mt-1 md:mt-0">
+                <p className="text-subtle">{item.text}</p>
+                <p className="text-label mt-3 font-mono">
+                  <Link
+                    href={localePath(locale, item.proof.route, item.proof.slug)}
+                    className="link text-foreground inline-block py-1.5"
+                  >
+                    → {item.proof.label}
+                  </Link>
+                </p>
+              </div>
             </li>
           ))}
         </ul>
       </Section>
 
-      <Section id="projects" label={dict.sections.projects}>
+      <Section id="projects" label={dict.sections.projects} wide gap="lg">
         <ul>
-          {featured.map(({ meta }, i) => (
-            <ProjectCard
-              key={meta.slug}
-              project={meta}
-              index={i}
-              locale={locale}
-            />
+          {featured.map(({ meta }) => (
+            <ProjectCard key={meta.slug} project={meta} locale={locale} />
           ))}
         </ul>
         <p className="text-label mt-6 font-mono">
           <Link
             href={localePath(locale, "projects")}
-            className="text-accent-text underline-offset-4 hover:underline"
+            className="link text-foreground inline-block py-1.5"
           >
             {dict.sections.allProjects} →
           </Link>
         </p>
       </Section>
 
-      <Section id="agents" label={dict.sections.agents}>
+      <Section id="agents" label={dict.sections.agents} gap="sm">
         <p>{home.agentsParagraph}</p>
+        <p className="text-subtle mt-4">
+          {dict.home.learningLead} {home.learning.join(", ")}.
+        </p>
         {bestVideo ? (
           <div className="mt-6">
             <LiteYouTube
@@ -109,7 +109,7 @@ export default async function Home({
       </Section>
 
       {latest.length > 0 ? (
-        <Section id="episodes" label={dict.sections.episodes}>
+        <Section id="episodes" label={dict.sections.episodes} wide>
           <ul className="grid gap-6 sm:grid-cols-3">
             {latest.map((v) => (
               <li key={v.youtubeId}>
@@ -125,69 +125,42 @@ export default async function Home({
         </Section>
       ) : null}
 
-      <Section id="learning" label={dict.sections.learning}>
-        <ul className="text-label flex flex-wrap gap-2 font-mono">
-          {home.learning.map((item) => (
-            <li
-              key={item}
-              className="border-control rounded-sm border px-3 py-1.5"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
-      </Section>
-
-      <Section id="companies" label={dict.sections.companies}>
+      <Section id="companies" label={dict.sections.companies} band>
         <p className="mb-4">{dict.home.companiesText}</p>
         <p className="text-label font-mono">
           <Link
             href={localePath(locale, "business")}
-            className="text-accent-text underline-offset-4 hover:underline"
+            className="link text-foreground inline-block py-1.5"
           >
             → {dict.home.companiesLink}
           </Link>
         </p>
       </Section>
 
-      <Section id="contact" label={dict.sections.contact}>
-        <p className="mb-4">{dict.home.contactText}</p>
-        <ul className="text-label flex flex-wrap gap-x-6 gap-y-2 font-mono">
-          <li>
-            <a
-              href={`mailto:${profile.email}`}
-              className="text-accent-text inline-block py-2 underline underline-offset-4"
-            >
-              {profile.email}
-            </a>
-          </li>
-          <li>
-            <a
-              href={profile.socials.linkedin}
-              className="inline-block py-2 underline underline-offset-4"
-              rel="me noopener"
-            >
-              linkedin
-            </a>
-          </li>
-          <li>
-            <a
-              href={profile.socials.github}
-              className="inline-block py-2 underline underline-offset-4"
-              rel="me noopener"
-            >
-              github
-            </a>
-          </li>
-          <li>
-            <a
-              href={profile.socials.youtube}
-              className="inline-block py-2 underline underline-offset-4"
-              rel="me noopener"
-            >
-              youtube
-            </a>
-          </li>
+      <Section id="contact" label={dict.sections.contact} wide gap="lg">
+        <p className="text-subtle max-w-content mb-4">
+          {dict.home.contactText}
+        </p>
+        <p className="mb-6">
+          <a
+            href={`mailto:${profile.email}`}
+            className="link text-[clamp(1.2rem,5.4vw,3.25rem)] font-medium tracking-tight [overflow-wrap:anywhere]"
+          >
+            {profile.email}
+          </a>
+        </p>
+        <ul className="text-label flex flex-wrap gap-x-6 font-mono">
+          {(["linkedin", "github", "youtube"] as const).map((name) => (
+            <li key={name}>
+              <a
+                href={profile.socials[name]}
+                className="link inline-block py-2"
+                rel="me noopener"
+              >
+                {name}
+              </a>
+            </li>
+          ))}
         </ul>
       </Section>
     </>

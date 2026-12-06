@@ -6,8 +6,8 @@ export const metadata: Metadata = { title: "Page not found" };
 // not-found.tsx gets no route params, so the 404 speaks both languages.
 export default function NotFound() {
   return (
-    <div className="max-w-content mx-auto px-4 pt-20 pb-24">
-      <p className="text-label text-accent-text mb-4 font-mono">404</p>
+    <div className="max-w-page mx-auto px-4 pt-20 pb-24">
+      <p className="text-label text-subtle mb-4 font-mono">404</p>
       <h1 className="text-display mb-4 font-medium">
         This page is not in the loop.
       </h1>

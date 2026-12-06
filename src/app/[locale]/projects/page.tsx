@@ -31,17 +31,12 @@ export default async function ProjectsPage({
   const dict = dictionaries[locale].projectsPage;
   const projects = await getProjects(locale);
   return (
-    <div className="max-w-content mx-auto px-4 pt-14 pb-16">
+    <div className="max-w-page mx-auto px-4 pt-14 pb-20">
       <h1 className="text-display mb-3 font-medium">{dict.title}</h1>
-      <p className="text-lede text-subtle mb-10">{dict.lede}</p>
+      <p className="text-lede text-subtle max-w-content mb-10">{dict.lede}</p>
       <ul>
-        {projects.map(({ meta }, i) => (
-          <ProjectCard
-            key={meta.slug}
-            project={meta}
-            index={i}
-            locale={locale}
-          />
+        {projects.map(({ meta }) => (
+          <ProjectCard key={meta.slug} project={meta} locale={locale} />
         ))}
       </ul>
     </div>

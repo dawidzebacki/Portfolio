@@ -25,7 +25,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
 
   return (
     <header className="border-border border-b">
-      <div className="max-w-content mx-auto flex flex-wrap items-center gap-x-5 gap-y-3 px-4 py-4">
+      <div className="max-w-page mx-auto flex flex-wrap items-center gap-x-5 gap-y-3 px-4 py-4">
         <Link
           href={localePath(locale, "home")}
           className="text-title mr-auto font-semibold tracking-tight"

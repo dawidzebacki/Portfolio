@@ -38,11 +38,13 @@ const en = {
     allProjects: "all projects",
     agents: "how i work with agents",
     episodes: "latest episodes",
-    learning: "currently learning",
     companies: "for companies",
     contact: "contact",
   },
   home: {
+    learningLead: "Currently learning:",
+    heroHintText: "Running a company, not hiring a developer?",
+    heroHintLink: "AI for companies",
     companiesText:
       "Not hiring a developer? I also help companies without an IT department put AI to work in everyday processes, from the first chat to rollout. Mostly in Poland, where I can come on site. Elsewhere, remotely.",
     companiesLink: "AI implementation for companies",
@@ -120,11 +122,13 @@ const pl: Dictionary = {
     allProjects: "wszystkie projekty",
     agents: "jak pracuję z agentami",
     episodes: "najnowsze odcinki",
-    learning: "czego się uczę",
     companies: "dla firm",
     contact: "kontakt",
   },
   home: {
+    learningLead: "Czego się uczę:",
+    heroHintText: "Prowadzisz firmę, a nie szukasz developera?",
+    heroHintLink: "Wdrożenia AI",
     companiesText:
       "Nie szukasz developera? Pomagam też firmom bez działu IT wdrożyć AI w codziennych procesach, od pierwszej rozmowy do wdrożenia. Głównie w Polsce, bo mogę przyjechać na miejsce. Za granicą zdalnie.",
     companiesLink: "Wdrożenia AI w firmach",

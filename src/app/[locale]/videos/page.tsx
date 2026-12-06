@@ -29,22 +29,19 @@ export default async function VideosPage({ params }: Props) {
     b.publishedAt.localeCompare(a.publishedAt),
   );
   return (
-    <div className="max-w-content mx-auto px-4 pt-14 pb-16">
+    <div className="max-w-page mx-auto px-4 pt-14 pb-20">
       <h1 className="text-display mb-3 font-medium">{dict.title}</h1>
-      <p className="text-lede text-subtle mb-10">{dict.lede}</p>
+      <p className="text-lede text-subtle max-w-content mb-10">{dict.lede}</p>
       {sorted.length === 0 ? (
         <p>
           {dict.empty}{" "}
-          <a
-            href={profile.socials.youtube}
-            className="text-accent-text underline underline-offset-4"
-          >
+          <a href={profile.socials.youtube} className="link">
             YouTube
           </a>
           .
         </p>
       ) : (
-        <ul className="grid gap-10">
+        <ul className="max-w-content grid gap-10">
           {sorted.map((v) => (
             <li key={v.youtubeId}>
               <LiteYouTube
