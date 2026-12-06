@@ -56,6 +56,7 @@ Sprawdź aktualne wersje paczek przed instalacją. Nie dodawaj bibliotek UI (sha
 /projects            Lista case study
 /projects/[slug]     Case study (MDX)
 /videos              Wybrane odcinki Człowieka in the Loop
+/wdrozenia-ai        Strona PL dla firm spoza IT (wdrożenia AI, B2B, cała Polska)
 /uses                (opcjonalnie) mój setup: Claude Code, MCP, edytor, sprzęt
 /404                 Własna strona błędu
 ```

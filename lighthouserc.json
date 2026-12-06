@@ -5,7 +5,8 @@
       "startServerReadyPattern": "Ready",
       "url": [
         "http://localhost:3101/",
-        "http://localhost:3101/projects/pr-analyzer"
+        "http://localhost:3101/projects/pr-analyzer",
+        "http://localhost:3101/wdrozenia-ai"
       ],
       "numberOfRuns": 3,
       "settings": {

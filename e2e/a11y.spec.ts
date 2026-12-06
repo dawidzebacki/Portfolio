@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const pages = ["/", "/projects/pr-analyzer"];
+const pages = ["/", "/projects/pr-analyzer", "/wdrozenia-ai"];
 const themes = ["light", "dark"] as const;
 
 for (const path of pages) {

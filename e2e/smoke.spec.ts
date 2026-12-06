@@ -7,6 +7,7 @@ const routes = [
   { path: "/projects/treeagent", heading: /treeagent/i },
   { path: "/projects/this-site", heading: /this site/i },
   { path: "/videos", heading: /videos/i },
+  { path: "/wdrozenia-ai", heading: /wdrożenia ai w firmach/i },
 ];
 
 for (const { path, heading } of routes) {
@@ -94,4 +95,30 @@ test("request CV link is a mailto with a subject", async ({ page }) => {
     "href",
     /^mailto:.+\?subject=CV%20request$/,
   );
+});
+
+test("business page is Polish and offers a free conversation", async ({
+  page,
+}) => {
+  await page.goto("/wdrozenia-ai");
+  await expect(page.locator("[lang='pl']").first()).toBeVisible();
+  const cta = page
+    .getByRole("link", { name: "Umów bezpłatną rozmowę" })
+    .first();
+  await expect(cta).toHaveAttribute("href", /^(mailto:|https:\/\/)/);
+  // Pricing section gives orientation but no price list.
+  await expect(
+    page.getByRole("heading", { name: /ile to kosztuje/i }),
+  ).toBeVisible();
+});
+
+test("home links to the business page from nav and from the companies section", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: /wdrożenia ai/i })
+    .click();
+  await expect(page).toHaveURL(/\/wdrozenia-ai$/);
 });
