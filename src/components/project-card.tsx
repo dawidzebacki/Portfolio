@@ -17,7 +17,7 @@ export function ProjectCard({
   const status = dictionaries[locale].status;
   return (
     <li className="border-border group relative border-t py-8 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] md:gap-x-10">
-      <h3 className="text-display font-medium tracking-tight">
+      <h3 className="text-entry font-medium">
         <Link
           href={localePath(locale, "projects", project.slug)}
           className="group-hover:underline group-hover:decoration-[var(--accent)] group-hover:decoration-2 group-hover:underline-offset-8 after:absolute after:inset-0"

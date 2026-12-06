@@ -57,9 +57,7 @@ export default async function Home({
               key={item.id}
               className="border-border border-t py-6 md:grid md:grid-cols-[10rem_minmax(0,1fr)] md:gap-x-8"
             >
-              <h3 className="text-title font-medium tracking-tight">
-                {item.title}
-              </h3>
+              <h3 className="text-entry font-medium">{item.title}</h3>
               <div className="max-w-content mt-1 md:mt-0">
                 <p className="text-subtle">{item.text}</p>
                 <p className="text-label mt-3 font-mono">
@@ -144,7 +142,7 @@ export default async function Home({
         <p className="mb-6">
           <a
             href={`mailto:${profile.email}`}
-            className="link text-[clamp(1.2rem,5.4vw,3.25rem)] font-medium tracking-tight [overflow-wrap:anywhere]"
+            className="link text-[clamp(1.15rem,5vw,2.25rem)] font-medium tracking-tight [overflow-wrap:anywhere]"
           >
             {profile.email}
           </a>

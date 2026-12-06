@@ -49,7 +49,7 @@ export function Hero({ locale }: { locale: Locale }) {
             viewBox="0 0 220 64"
             preserveAspectRatio="none"
             aria-hidden="true"
-            className="pointer-events-none absolute -top-[22%] -left-[14%] h-[146%] w-[128%] overflow-visible"
+            className="pointer-events-none absolute -top-[34%] -left-[15%] h-[164%] w-[134%] overflow-visible"
           >
             <path
               d={LOOP}
@@ -65,7 +65,7 @@ export function Hero({ locale }: { locale: Locale }) {
           </svg>
           <span
             aria-hidden="true"
-            className="note-in text-label text-accent-text absolute top-[118%] left-[6%] hidden items-start gap-1.5 font-mono font-normal whitespace-nowrap not-italic sm:flex"
+            className="note-in text-label text-accent-text absolute top-[122%] left-[6%] hidden items-start gap-1.5 font-mono font-normal tracking-normal whitespace-nowrap not-italic sm:flex"
           >
             <svg
               viewBox="0 0 34 30"
