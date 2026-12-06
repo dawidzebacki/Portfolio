@@ -40,3 +40,32 @@ export const profileSchema = z.object({
   }),
 });
 export type Profile = z.infer<typeof profileSchema>;
+
+export const homeSchema = z.object({
+  headline: z.object({
+    before: z.string().min(1),
+    loop: z.string().min(1), // the words circled by the hand-drawn loop
+    note: z.string().min(1), // margin note next to the loop
+  }),
+  lede: z.object({
+    before: z.string(),
+    marked: z.string().min(1), // highlighted phrase
+    after: z.string(),
+  }),
+  fit: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        title: z.string().min(1),
+        text: z.string().min(1),
+        proof: z.object({
+          label: z.string().min(1),
+          href: z.string().startsWith("/"),
+        }),
+      }),
+    )
+    .length(4),
+  agentsParagraph: z.string().min(1),
+  learning: z.array(z.string().min(1)).min(1),
+});
+export type Home = z.infer<typeof homeSchema>;

@@ -5,7 +5,7 @@ export const site = {
   nav: [
     { href: "/projects", label: "Projects" },
     { href: "/videos", label: "Videos" },
-    { href: "/cv", label: "CV" },
+    { href: "/#contact", label: "Contact" },
   ],
   socials: [
     { label: "GitHub", href: "https://github.com/dawidzebacki" },
