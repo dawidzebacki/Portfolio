@@ -8,6 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/projects",
     "/videos",
+    "/wdrozenia-ai",
     ...slugs.map((s) => `/projects/${s}`),
   ];
   return paths.map((path) => ({ url: `${site.url}${path}` }));
