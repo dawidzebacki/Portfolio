@@ -55,7 +55,10 @@ fails the build):
 Schemas are in `src/lib/content/schemas.ts`. Open items are marked
 `TODO(dawid)`.
 
-## Environment
+## Environment and launch
 
-- `NEXT_PUBLIC_SITE_URL`: the production URL (custom domain). While it is
-  unset, the site sends `noindex` and `robots.txt` disallows everything.
+- `NEXT_PUBLIC_SITE_URL`: the production URL (`https://zebacki.pl`). While it
+  is unset, the site sends `noindex` and `robots.txt` disallows everything.
+  Set it in Vercel (Production) once the domain works, then redeploy.
+- Analytics: Vercel Analytics (no cookies, no banner). It renders only on
+  Vercel deployments and has to be enabled in the project's Analytics tab.
