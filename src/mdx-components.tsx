@@ -55,6 +55,50 @@ const components = {
       ) : null}
     </figure>
   ),
+  // Result figures: big serif value, plain sentence beside it, hairline rows.
+  Facts: ({ children }: { children: React.ReactNode }) => (
+    <dl className="my-8">{children}</dl>
+  ),
+  Fact: ({ value, children }: { value: string; children: React.ReactNode }) => (
+    <div className="border-border grid grid-cols-[7.5rem_1fr] items-baseline gap-x-4 border-t py-4 last:border-b sm:grid-cols-[10rem_1fr]">
+      <dt className="text-entry font-medium tabular-nums">{value}</dt>
+      <dd className="text-subtle">{children}</dd>
+    </div>
+  ),
+  // The honest caveat: a tinted note with a margin-style label.
+  Note: ({
+    label,
+    marked,
+    children,
+  }: {
+    label: string;
+    marked: string;
+    children: React.ReactNode;
+  }) => (
+    <aside className="bg-muted my-8 rounded-sm px-5 py-5">
+      <p className="text-label text-subtle mb-1 font-mono">
+        {label}
+        <svg
+          viewBox="0 0 48 8"
+          aria-hidden="true"
+          className="mt-1.5 block h-2 w-12 overflow-visible"
+        >
+          <path
+            d="M2,5 C9,1 16,8 25,4 S40,2 46,5"
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+          />
+        </svg>
+      </p>
+      <p className="my-3 leading-7">
+        <span className="marker">{marked}</span>
+      </p>
+      {children}
+    </aside>
+  ),
 } satisfies MDXComponents;
 
 export function useMDXComponents(): MDXComponents {

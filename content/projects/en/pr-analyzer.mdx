@@ -64,10 +64,16 @@ I built it alone, end to end: the product idea, the UI, the LLM integration and 
 
 On 40 real pull requests (60 calls):
 
-- **100%** of outputs passed schema validation.
-- Latency **p50 1.1 s**, **p95 2.0 s**.
-- About **$0.001** per PR.
+<Facts>
+  <Fact value="100%">of outputs passed schema validation.</Fact>
+  <Fact value="1.1 s">median latency (p50), 2.0 s at p95.</Fact>
+  <Fact value="$0.001">per pull request, about.</Fact>
+</Facts>
 
-One honest caveat, which the repo's README states too: the expected score ranges in the 40-PR dataset are my own unreviewed drafts. So the accuracy figures measure agreement with those drafts, not with human judgement. The weakest dimension is Impact (inside the expected range on 40% of PRs, and above it on 24 of 40), and I do not yet know whether the model is generous or my drafts are strict.
+<Note label="one honest caveat" marked="The repo's README says it too: the expected score ranges in the 40-PR dataset are my own unreviewed drafts.">
+
+So the accuracy figures measure agreement with those drafts, not with human judgement. The weakest dimension is Impact (inside the expected range on 40% of PRs, and above it on 24 of 40), and I do not yet know whether the model is generous or my drafts are strict.
+
+</Note>
 
 {/* TODO(dawid): 2–3 honest sentences. (section "What I learned") */}
