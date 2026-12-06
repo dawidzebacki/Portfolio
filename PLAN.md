@@ -56,20 +56,20 @@ Sprawdź aktualne wersje paczek przed instalacją. Nie dodawaj bibliotek UI (sha
 /projects            Lista case study
 /projects/[slug]     Case study (MDX)
 /videos              Wybrane odcinki Człowieka in the Loop
-/cv                  CV w HTML + przycisk pobrania PDF
 /uses                (opcjonalnie) mój setup: Claude Code, MCP, edytor, sprzęt
 /404                 Własna strona błędu
 ```
 
 ### Strona główna (kolejność sekcji)
 
-1. **Hero**: imię i nazwisko, rola („Tech lead & senior frontend engineer building AI agents”), jedno zdanie o tym, co robię, status dostępności („Open to work: remote / Tricity”), 2 przyciski: „View projects”, „Download CV”.
-2. **Co robię**: 3 krótkie bloki (Frontend, AI agents, Tech leadership) z konkretnymi technologiami.
+1. **Hero**: imię i nazwisko, rola („Full-stack engineer, frontend at the core, building AI agents”: ownership od idei do produkcji), jedno zdanie, status dostępności („Open to work: remote / Tricity”), 2 przyciski: „View projects”, „Request CV” (mailto; CV w PDF wysyła Dawid na życzenie, bez CV na stronie).
+2. **Where I fit**: 4 krótkie bloki (Frontend, Full-stack, Forward deployed, Product & AI), każdy z jednym dowodem (link do case study). Dzięki temu rekruter każdej z czterech ról widzi swoją rolę nazwaną wprost.
 3. **Wybrane projekty**: 3 karty z linkiem do case study.
 4. **Jak pracuję z agentami**: krótki akapit o human-in-the-loop + najlepszy odcinek osadzony.
 5. **Najnowsze odcinki**: 3 miniatury.
-6. **Newsletter**: miejsce na formularz zapisu (w v1 ukryty flagą, start w styczniu).
-7. **Kontakt**: e-mail, LinkedIn, GitHub, YouTube.
+6. **Currently learning**: Python, LangChain, RAG (krótko).
+7. **Newsletter**: miejsce na formularz zapisu (w v1 ukryty flagą, start w styczniu).
+8. **Kontakt**: e-mail, LinkedIn, GitHub, YouTube.
 
 ## 6. Model treści
 
@@ -145,7 +145,6 @@ Po każdej fazie: zatrzymaj się, pokaż co zrobione, listę TODO i pytań. Nie 
 - [ ] Strona główna (sekcja 5).
 - [ ] `/projects` i `/projects/[slug]` z `generateStaticParams`.
 - [ ] `/videos` z lekkim embedem YouTube.
-- [ ] `/cv`: wersja HTML + `public/cv-dawid-zebacki.pdf` (PDF dostarcza Dawid).
 - [ ] `/404`.
 - **Gotowe gdy:** wszystko działa na 375 px, 768 px, 1280 px i klawiaturą.
 
@@ -206,7 +205,7 @@ Nie pytaj o drobiazgi (nazwy zmiennych, kolejność importów, drobne style): zd
 2. **Język strony**: tylko EN w v1 (rekomendacja: role zdalne, rekruterzy międzynarodowi), PL później?
 3. **Dostępność na stronie**: czy pisać otwarcie „Open to work”? Na LinkedIn status jest widoczny tylko dla rekruterów, a strona jest publiczna.
 4. **Nagrywanie**: budowa v1 w grudniu, odcinek 4 w styczniu. Nagrywać sesję teraz czy w odcinku zbudować v2 / nową sekcję od zera?
-5. **Zdjęcie i CV PDF**: kiedy będą gotowe?
+5. **Zdjęcie**: kiedy będzie gotowe? (CV w PDF: decyzja 2026-12-06, nie publikujemy na stronie; telefon tylko na życzenie.)
 6. **Agent FPL** w v1: pominąć czy karta „w budowie”?
 
 ## 12. Pierwszy prompt dla Claude Code
