@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Fragment_Mono, Newsreader } from "next/font/google";
 import { SiteFooter } from "@/components/site-footer";
@@ -61,6 +62,8 @@ export default function RootLayout({
           {children}
         </main>
         <SiteFooter />
+        {/* Cookie-free page-view analytics; only on Vercel deployments. */}
+        {process.env.VERCEL ? <Analytics /> : null}
       </body>
     </html>
   );
