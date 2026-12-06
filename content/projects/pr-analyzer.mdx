@@ -1,38 +1,51 @@
 ---
 title: PR Analyzer
 slug: pr-analyzer
-summary: "TODO(dawid): one sentence on what PR Analyzer does."
-role: "TODO(dawid): your role, e.g. Author, solo"
+summary: "A dashboard that scores GitHub pull requests with an LLM, and measures how far to trust it on 40 real PRs."
+role: "Author" # TODO(dawid): confirm "solo"
 stack:
-  - "TODO(dawid): stack"
-period: "TODO(dawid): year"
+  - Next.js 16
+  - React 19
+  - TypeScript
+  - Zod
+  - TanStack Query
+  - Recharts
+  - Storybook
+  - Vitest
+  - Playwright
+period: "2026" # TODO(dawid): confirm the year
 status: live
 links:
   demo: "https://dawidzebacki-pr-analyzer.vercel.app/"
+  # TODO(dawid): repo URL (it is open source) and a link to episode 3
 order: 1
 featured: true
 ---
 
-{/* DRAFT: structure only. All facts and numbers come from Dawid. */}
+{/* DRAFT: facts come from Dawid's CV. Anything marked TODO(dawid) still needs him. */}
 
 ## Problem
 
-TODO(dawid): what problem does it solve, and for whom?
+TODO(dawid): one or two sentences on why you built it (what was wrong with reviewing PRs, or what you wanted to learn).
 
 ## My role
 
-TODO(dawid): what you did, what you decided alone.
+TODO(dawid): confirm you built all of it alone. In short: product, UI, the LLM integration and the evaluation harness.
 
 ## Key decisions
 
-- TODO(dawid): decision 1 and why.
-- TODO(dawid): decision 2 and why.
+- **A provider-agnostic LLM interface.** The app does not know which model answers. Today that is `gpt-oss-120b` on Groq, and it can change without touching the rest.
+- **Never trust raw model output.** Every answer is validated with Zod, and a failed validation triggers a repair retry.
+- **Versioned prompts.** Each evaluation run maps to an exact prompt, so a change in results has a visible cause.
+- **Evaluate before believing.** A harness runs the analyzer over 40 real pull requests before I say anything about quality.
 
 ## Result
 
-It was evaluated on 40 real pull requests (the subject of episode 3 of the channel).
+On 40 real pull requests (60 calls):
 
-TODO(dawid): the numbers from that evaluation: what you measured and what came out.
+- **100%** of outputs passed schema validation.
+- Latency **p50 1.1 s**, **p95 2.0 s**.
+- About **$0.001** per PR.
 
 ## What I learned
 
@@ -40,4 +53,5 @@ TODO(dawid): 2–3 honest sentences.
 
 ## Links
 
-TODO(dawid): repo, demo, episode 3 .
+- [Live demo](https://dawidzebacki-pr-analyzer.vercel.app/)
+- TODO(dawid): repo and episode 3.
