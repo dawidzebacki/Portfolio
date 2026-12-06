@@ -156,7 +156,7 @@ export default async function Home({
           <li>
             <a
               href={`mailto:${profile.email}`}
-              className="text-accent-text underline underline-offset-4"
+              className="text-accent-text inline-block py-2 underline underline-offset-4"
             >
               {profile.email}
             </a>
@@ -164,7 +164,7 @@ export default async function Home({
           <li>
             <a
               href={profile.socials.linkedin}
-              className="underline underline-offset-4"
+              className="inline-block py-2 underline underline-offset-4"
               rel="me noopener"
             >
               linkedin
@@ -173,7 +173,7 @@ export default async function Home({
           <li>
             <a
               href={profile.socials.github}
-              className="underline underline-offset-4"
+              className="inline-block py-2 underline underline-offset-4"
               rel="me noopener"
             >
               github
@@ -182,7 +182,7 @@ export default async function Home({
           <li>
             <a
               href={profile.socials.youtube}
-              className="underline underline-offset-4"
+              className="inline-block py-2 underline underline-offset-4"
               rel="me noopener"
             >
               youtube

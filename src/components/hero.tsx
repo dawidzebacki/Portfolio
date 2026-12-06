@@ -26,7 +26,7 @@ export function Hero({ locale }: { locale: Locale }) {
       </p>
       <h1
         id="hero-title"
-        className="text-display mb-12 font-medium text-balance sm:mb-16"
+        className="text-display mb-4 font-medium text-balance sm:mb-16"
       >
         {home.headline.before}
         <span className="relative inline-block whitespace-nowrap italic">
@@ -68,6 +68,12 @@ export function Hero({ locale }: { locale: Locale }) {
           </span>
         </span>
       </h1>
+      <p
+        aria-hidden="true"
+        className="text-label text-accent-text mb-10 font-mono sm:hidden"
+      >
+        ↑ {home.headline.note}
+      </p>
       <p className="text-lede text-subtle mb-8 max-w-[44ch]">
         {home.lede.before}
         <span className="marker text-foreground">{home.lede.marked}</span>

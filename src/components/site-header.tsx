@@ -5,6 +5,7 @@ import { locales, type Locale } from "@/lib/i18n/config";
 import { localePath, switchLocalePath } from "@/lib/i18n/paths";
 import { site } from "@/lib/site";
 import { LanguageSwitcher } from "./language-switcher";
+import { SiteNav, SiteNavStatic } from "./site-nav";
 import { ThemeToggle } from "./theme-toggle";
 
 export function SiteHeader({ locale }: { locale: Locale }) {
@@ -31,24 +32,12 @@ export function SiteHeader({ locale }: { locale: Locale }) {
         >
           {site.name}
         </Link>
-        {/* On narrow screens the nav drops to its own row under the controls. */}
-        <nav
-          aria-label={dict.nav.label}
-          className="order-last w-full sm:order-none sm:w-auto"
+        {/* The nav always sits on its own row under the name and the controls. */}
+        <Suspense
+          fallback={<SiteNavStatic items={nav} label={dict.nav.label} />}
         >
-          <ul className="text-label text-subtle flex flex-wrap items-center gap-x-5 gap-y-1 font-mono">
-            {nav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="hover:text-foreground underline-offset-4 hover:underline"
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          <SiteNav items={nav} label={dict.nav.label} />
+        </Suspense>
         <div className="flex items-center gap-2">
           <Suspense
             fallback={

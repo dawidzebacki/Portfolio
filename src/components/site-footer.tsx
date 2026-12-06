@@ -10,7 +10,7 @@ export function SiteFooter() {
             <li key={s.label}>
               <a
                 href={s.href}
-                className="hover:text-foreground underline-offset-4 hover:underline"
+                className="hover:text-foreground inline-block py-2 underline-offset-4 hover:underline"
                 rel="me noopener"
               >
                 {s.label.toLowerCase()}
