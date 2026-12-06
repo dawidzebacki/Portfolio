@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { MDXComponents } from "mdx/types";
 
 // Minimal prose styling for case studies; no typography plugin on purpose.
@@ -23,6 +24,36 @@ const components = {
     <code className="bg-muted rounded px-1.5 py-0.5 font-mono text-[0.9em]">
       {children}
     </code>
+  ),
+  // A screenshot that may break out of the reading column up to the page width.
+  Figure: ({
+    src,
+    width,
+    height,
+    alt,
+    children,
+  }: {
+    src: string;
+    width: number;
+    height: number;
+    alt: string;
+    children?: React.ReactNode;
+  }) => (
+    <figure className="my-10 w-[min(64rem,calc(100vw-2rem))]">
+      <Image
+        src={src}
+        width={width}
+        height={height}
+        alt={alt}
+        sizes="(min-width: 64rem) 64rem, 100vw"
+        className="border-border h-auto w-full rounded-sm border"
+      />
+      {children ? (
+        <figcaption className="text-label text-subtle mt-3 max-w-[42rem] font-mono">
+          {children}
+        </figcaption>
+      ) : null}
+    </figure>
   ),
 } satisfies MDXComponents;
 

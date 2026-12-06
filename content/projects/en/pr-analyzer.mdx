@@ -32,6 +32,27 @@ It started in April 2026 as a take-home assignment: score a GitHub repository's 
 
 I built it alone, end to end: the product idea, the UI, the LLM integration and the evaluation harness. I built the first version in April 2026 and added the evaluation gate to CI in December, so every change is measured against the 40 PRs.
 
+## What it looks like
+
+<Figure
+  src="/images/pr-analyzer-overview-en.webp"
+  width={1600}
+  height={1915}
+  alt="PR Analyzer report overview: total score 73 rated Strong, a radar chart and weighted bars for Impact 70, AI Leverage 58 and Quality 84."
+/>
+
+<Figure
+  src="/images/pr-analyzer-list-en.webp"
+  width={1600}
+  height={2074}
+  alt="List of five scored pull requests, each with a total score, rings for Impact, AI Leverage and Quality, and a short summary."
+>
+  A saved example report on the public repository honojs/hono: 5 merged pull
+  requests scored with `gpt-oss-120b` (prompt `score.v1`). The authors' GitHub
+  handles are hidden. [Open the live
+  report](https://dawidzebacki-pr-analyzer.vercel.app/en/results/example).
+</Figure>
+
 ## Key decisions
 
 - **A provider-agnostic LLM interface.** The app does not know which model answers. Today that is `gpt-oss-120b` on Groq, and it can change without touching the rest.

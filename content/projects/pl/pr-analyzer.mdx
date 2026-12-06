@@ -32,6 +32,27 @@ Zaczęło się w kwietniu 2026 jako zadanie rekrutacyjne: ocenić pull requesty 
 
 Zrobiłem go sam, od początku do końca: pomysł, interfejs, integrację z LLM i system ewaluacji. Pierwszą wersję zbudowałem w kwietniu 2026, a w grudniu dorzuciłem bramkę z ewaluacją do CI, więc każda zmiana jest mierzona na tych 40 PR-ach.
 
+## Jak wygląda
+
+<Figure
+  src="/images/pr-analyzer-overview-pl.webp"
+  width={1600}
+  height={1943}
+  alt="Podsumowanie raportu PR Analyzer: wynik całkowity 73 (Mocny), wykres radarowy i ważone paski dla Wpływu 70, Wykorzystania AI 58 i Jakości 84."
+/>
+
+<Figure
+  src="/images/pr-analyzer-list-pl.webp"
+  width={1600}
+  height={2074}
+  alt="Lista pięciu ocenionych pull requestów, każdy z wynikiem całkowitym, kółkami dla Wpływu, Wykorzystania AI i Jakości oraz krótkim podsumowaniem."
+>
+  Zapisany raport przykładowy na publicznym repozytorium honojs/hono: 5
+  zmergowanych pull requestów ocenionych modelem `gpt-oss-120b` (prompt
+  `score.v1`). Nicki autorów z GitHuba są ukryte. [Otwórz raport na
+  żywo](https://dawidzebacki-pr-analyzer.vercel.app/pl/results/example).
+</Figure>
+
 ## Kluczowe decyzje
 
 - **Interfejs LLM niezależny od dostawcy.** Aplikacja nie wie, który model odpowiada. Dziś to `gpt-oss-120b` na Groq i można go zmienić bez ruszania reszty.
