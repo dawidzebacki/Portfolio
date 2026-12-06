@@ -99,6 +99,23 @@ export default async function Home() {
         </ul>
       </Section>
 
+      <Section id="companies" label="for companies">
+        <p className="mb-4">
+          Not hiring a developer? I also help companies without an IT department
+          in Poland put AI to work in everyday processes, from the first
+          conversation to rollout.
+        </p>
+        <p className="text-label font-mono">
+          <Link
+            href="/wdrozenia-ai"
+            lang="pl"
+            className="text-accent-text underline-offset-4 hover:underline"
+          >
+            → Wdrożenia AI w firmach (po polsku)
+          </Link>
+        </p>
+      </Section>
+
       <Section id="contact" label="contact">
         <p className="mb-4">
           The quickest way is e-mail. I reply to recruiters and to people with

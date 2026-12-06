@@ -16,6 +16,7 @@ export function SiteHeader() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
+                    lang={item.lang}
                     className="hover:text-foreground underline-offset-4 hover:underline"
                   >
                     {item.label.toLowerCase()}
