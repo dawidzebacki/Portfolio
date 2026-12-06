@@ -69,3 +69,22 @@ export const homeSchema = z.object({
   learning: z.array(z.string().min(1)).min(1),
 });
 export type Home = z.infer<typeof homeSchema>;
+
+export const businessSchema = z.object({
+  // Calendly (or similar) link; while undefined the CTA opens an e-mail instead.
+  bookingUrl: z.url().optional(),
+  mailSubject: z.string().min(1),
+  title: z.string().min(1),
+  lede: z.string().min(1),
+  examples: z.array(z.object({ title: z.string(), text: z.string() })).min(1),
+  examplesNote: z.string().min(1),
+  steps: z
+    .array(z.object({ title: z.string(), tag: z.string(), text: z.string() }))
+    .min(1),
+  pricing: z.array(z.string().min(1)).min(1),
+  human: z.string().min(1),
+  data: z.array(z.string().min(1)).min(1),
+  about: z.array(z.string().min(1)).min(1),
+  faq: z.array(z.object({ q: z.string(), a: z.string() })).min(1),
+});
+export type Business = z.infer<typeof businessSchema>;
