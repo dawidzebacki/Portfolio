@@ -3,8 +3,7 @@ import { businessSchema } from "@/lib/content/schemas";
 // DRAFT copy (PL) for /wdrozenia-ai. Aimed at non-IT companies, plain language.
 // Texts are polished at the end (Dawid's call). No client names (CLAUDE.md).
 export const business = businessSchema.parse({
-  // TODO(dawid): paste your Calendly link here; until then the CTA opens an e-mail.
-  bookingUrl: undefined,
+  bookingUrl: "https://calendly.com/dawid-zebacki-media/30min",
   mailSubject: "Wdrożenia AI: rozmowa",
   title: "Wdrożenia AI w firmach",
   lede: "Pomagam firmom, które nie mają działu IT i wciąż część pracy robią ręcznie. Sprawdzam, co da się zautomatyzować z AI, i wdrażam to tak, żeby ludzie w firmie nadal decydowali.",
