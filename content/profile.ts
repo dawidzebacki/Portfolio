@@ -5,7 +5,7 @@ export const profile = profileSchema.parse({
   role: "Full-stack engineer, frontend at the core, building AI agents",
   location: "Rumia (Tricity), Poland",
   availability: "Open to work: remote / Tricity",
-  email: "dawidzebacki@gmail.com",
+  email: "dawid.zebacki.media@gmail.com",
   socials: {
     linkedin: "https://www.linkedin.com/in/dawidzebacki/",
     github: "https://github.com/dawidzebacki",
