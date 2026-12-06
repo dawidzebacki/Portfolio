@@ -22,6 +22,12 @@ for (const path of pages) {
         theme === "dark" ? /dark/ : /^(?!.*dark)/,
       );
 
+      // Measure at rest: the hero note fades in, and contrast read
+      // mid-fade is not what visitors end up seeing.
+      await page.evaluate(() =>
+        Promise.all(document.getAnimations().map((a) => a.finished)),
+      );
+
       const results = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
         .analyze();
