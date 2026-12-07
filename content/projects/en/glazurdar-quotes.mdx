@@ -15,6 +15,8 @@ stack:
   - Ollama
   - Anthropic API
   - Docker
+  - Astro
+  - Sveltia CMS
 period: "2026"
 status: live
 links:
@@ -33,6 +35,17 @@ At that volume the time saved is small. The point is elsewhere: no forgotten ite
 ## My role
 
 I built it alone, end to end: the domain model, the pricing code, the LLM integration, the eval harness, the review panel and the deployment setup. The repository is public and runs on synthetic data only. Real rates are a private business asset and stay outside it.
+
+## The website, and how Dariusz edits it
+
+The live demo, [glazur-dar.pl](https://glazur-dar.pl/), is a static site built with Astro. The repository behind it is private, because it holds a client's photos and texts.
+
+- **He edits it himself.** Dariusz logs in at `/admin` with a GitHub account, which opens a Sveltia CMS form: title, tags, area, timeline and photos straight from his phone.
+- **Every save is a commit.** There is no database. The content lives in the repository, so every change has a history and can be reverted.
+- **The build does the boring work.** A push triggers a build on Vercel. A script gives each photo a preset, straightening, a crop and a watermark, and Astro generates the page with the new project, its tags and similar projects. After about two minutes it is live.
+- **No AI in the publishing path.** No tokens, nothing that can invent a sentence about his work.
+- **Drafts stay hidden.** A project marked as a draft shows locally, and never on the public build.
+- **The enquiry form** goes through Web3Forms, so the site needs no backend of its own.
 
 ## Key decisions
 

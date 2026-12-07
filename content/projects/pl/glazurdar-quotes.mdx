@@ -15,6 +15,8 @@ stack:
   - Ollama
   - Anthropic API
   - Docker
+  - Astro
+  - Sveltia CMS
 period: "2026"
 status: live
 links:
@@ -33,6 +35,17 @@ Przy takim wolumenie oszczędność czasu jest niewielka. Chodzi o coś innego: 
 ## Moja rola
 
 Zbudowałem to sam, od końca do końca: model domeny, kod wyceniający, integrację z LLM, harness do ewaluacji, panel akceptacji i konfigurację wdrożenia. Repozytorium jest publiczne i działa wyłącznie na danych syntetycznych. Prawdziwe stawki to prywatny zasób firmy i zostają poza nim.
+
+## Strona i to, jak Dariusz sam ją edytuje
+
+Demo live, [glazur-dar.pl](https://glazur-dar.pl/), to statyczna strona zbudowana w Astro. Repozytorium jest prywatne, bo zawiera zdjęcia i teksty klienta.
+
+- **Edytuje ją sam.** Dariusz loguje się na `/admin` kontem GitHub, co otwiera formularz Sveltia CMS: tytuł, tagi, metraż, termin i zdjęcia prosto z telefonu.
+- **Każdy zapis to commit.** Nie ma bazy danych. Treść leży w repozytorium, więc każda zmiana ma historię i można ją cofnąć.
+- **Build robi nudną robotę.** Push uruchamia budowę na Vercelu. Skrypt nadaje każdemu zdjęciu preset, prostowanie, kadr i znak wodny, a Astro generuje stronę z nową realizacją, tagami i podobnymi realizacjami. Po około dwóch minutach jest na żywo.
+- **Zero AI w publikowaniu.** Bez tokenów i bez niczego, co mogłoby wymyślić zdanie o jego pracy.
+- **Szkice zostają ukryte.** Realizacja oznaczona jako szkic widoczna jest lokalnie, a w wersji publicznej nigdy.
+- **Formularz zapytania** idzie przez Web3Forms, więc strona nie potrzebuje własnego backendu.
 
 ## Kluczowe decyzje
 
