@@ -16,7 +16,7 @@ stack:
   - Anthropic API
   - Docker
 period: "2026"
-status: in-progress
+status: live
 links:
   repo: "https://github.com/dawidzebacki/glazurdar-quotes"
 order: 4
@@ -39,6 +39,7 @@ I built it alone, end to end: the domain model, the pricing code, the LLM integr
 - **Assumption first.** Missing information is a normal case. A rule engine, with no LLM, adds an explicit assumption ("old building: demolition and rubble removal") and the quote prints it, so the client corrects an assumption instead of a mystery number.
 - **A human approves everything.** No code path sends anything to a client. The output is a draft, and the review step is a LangGraph interrupt where the contractor edits lines and assumptions. Each save is a new version.
 - **Privacy before intelligence.** Names, phones, e-mails and street addresses are redacted before any model call. Only redacted text reaches a provider, a trace or a log. The town and district stay, because the district is a real signal.
+- **Runs on one PC.** Nothing has to leave the contractor's computer. A one-click Windows launcher (PowerShell) starts the whole stack with a local model and takes encrypted database backups at start and stop.
 - **Swappable models.** A small provider interface: a local 8B model through Ollama for development, an Anthropic model for the production tool. Prompts are versioned files, and a released version is never edited.
 
 ## How it is tested
@@ -46,7 +47,7 @@ I built it alone, end to end: the domain model, the pricing code, the LLM integr
 The model is tested like any other component.
 
 - Pure domain code (geometry, assumptions, pricing, materials) has unit tests before any model work. Property-based tests hold the rule that a total equals the sum of its lines for any generated job.
-- 214 Python test functions across the core and the API, plus unit tests in the web panel.
+- 215 Python test functions across the core and the API, plus unit tests in the web panel.
 - A 20-case synthetic eval suite. CI has no model: the answers are recorded once and replayed.
 - Hard CI gates: sum integrity, PII redaction, valid catalog codes. Quality gates (schema validity, number guard) are reported but do not block, because they depend on which model is plugged in.
 

@@ -16,7 +16,7 @@ stack:
   - Anthropic API
   - Docker
 period: "2026"
-status: in-progress
+status: live
 links:
   repo: "https://github.com/dawidzebacki/glazurdar-quotes"
 order: 4
@@ -39,6 +39,7 @@ Zbudowałem to sam, od końca do końca: model domeny, kod wyceniający, integra
 - **Najpierw założenie.** Brak informacji to normalna sytuacja. Silnik reguł, bez LLM-a, dopisuje jawne założenie („stary budynek: skuwanie i wywóz gruzu”), a wycena je drukuje. Klient poprawia założenie, a nie tajemniczą liczbę.
 - **Człowiek zatwierdza wszystko.** Żadna ścieżka w kodzie nie wysyła niczego do klienta. Wynik to szkic, a akceptacja to przerwanie (interrupt) w LangGraph, w którym wykonawca edytuje pozycje i założenia. Każdy zapis to nowa wersja.
 - **Prywatność przed inteligencją.** Imiona, telefony, maile i adresy ulic są redagowane przed jakimkolwiek wywołaniem modelu. Do dostawcy, śladu czy logu trafia tylko tekst po redakcji. Miejscowość i dzielnica zostają, bo dzielnica to realny sygnał.
+- **Działa na jednym komputerze.** Nic nie musi opuszczać komputera wykonawcy. Jednoklikowy launcher dla Windows (PowerShell) uruchamia cały stack z modelem lokalnym i robi szyfrowane kopie bazy przy starcie i zatrzymaniu.
 - **Wymienne modele.** Mały interfejs dostawcy: lokalny model 8B przez Ollamę do pracy, model Anthropic w narzędziu produkcyjnym. Prompty to wersjonowane pliki, a wydana wersja nigdy się nie zmienia.
 
 ## Jak to jest testowane
@@ -46,7 +47,7 @@ Zbudowałem to sam, od końca do końca: model domeny, kod wyceniający, integra
 Model jest testowany jak każdy inny komponent.
 
 - Czysta logika domenowa (geometria, założenia, wycena, materiały) ma testy jednostkowe, zanim pojawi się jakakolwiek praca z modelem. Testy właściwościowe pilnują reguły, że suma równa się sumie pozycji dla dowolnie wygenerowanej pracy.
-- 214 funkcji testowych w Pythonie (rdzeń i API) oraz testy jednostkowe w panelu webowym.
+- 215 funkcji testowych w Pythonie (rdzeń i API) oraz testy jednostkowe w panelu webowym.
 - Syntetyczny zestaw 20 przypadków. CI nie ma modelu: odpowiedzi nagrano raz i odtwarza się je.
 - Twarde bramki w CI: spójność sum, redakcja danych osobowych, poprawne kody katalogu. Bramki jakości (poprawność schematu, strażnik liczb) są raportowane, ale nie blokują, bo zależą od podłączonego modelu.
 
