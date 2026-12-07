@@ -45,13 +45,6 @@ The live demo, [glazur-dar.pl](https://glazur-dar.pl/), is a static site built w
   width={1440}
   height={900}
   alt="Home page of glazur-dar.pl: the headline 'Bathrooms turnkey in the Tricity' in Polish, a short intro, two buttons, four fact tiles and a photo of a finished bathroom with a rating card."
-/>
-
-<Figure
-  src="/images/glazurdar-works.webp"
-  width={1440}
-  height={900}
-  alt="The projects page of glazur-dar.pl: a heading and a row of photos of finished bathrooms with large-format tiles."
 >
   The live site, glazur-dar.pl (in Polish).
 </Figure>
@@ -71,6 +64,18 @@ The live demo, [glazur-dar.pl](https://glazur-dar.pl/), is a static site built w
 - **Privacy before intelligence.** Names, phones, e-mails and street addresses are redacted before any model call. Only redacted text reaches a provider, a trace or a log. The town and district stay, because the district is a real signal.
 - **Runs on one PC.** Nothing has to leave the contractor's computer. A one-click Windows launcher (PowerShell) starts the whole stack with a local model and takes encrypted database backups at start and stop.
 - **Swappable models.** A small provider interface: a local 8B model through Ollama for development, an Anthropic model for the production tool. Prompts are versioned files, and a released version is never edited.
+
+<Figure
+  src="/images/glazurdar-quote-app.webp"
+  width={1240}
+  height={1990}
+  alt="The quote review screen: open questions at the top, priced lines grouped by scope with quantities and blurred prices, three assumptions with reasons and confidence, and an estimate of materials."
+>
+  The review panel on a synthetic inquiry (a 4 m² developer-state bathroom).
+  Prices are blurred on purpose: real rates are a private business asset.
+  Note the open question at the top: the model missed the room size, and the
+  panel says so instead of guessing.
+</Figure>
 
 ## How it is tested
 
