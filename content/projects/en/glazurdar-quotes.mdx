@@ -1,0 +1,82 @@
+---
+title: GlazurDar Quotes
+slug: glazurdar-quotes
+summary: "A quoting assistant for a tiling contractor: the model reads the inquiry, plain code does all the arithmetic, and a human approves every quote."
+role: "Author, solo"
+stack:
+  - Python 3.12
+  - Pydantic v2
+  - LangGraph
+  - FastAPI
+  - PostgreSQL
+  - Next.js
+  - LLM evals
+  - Hypothesis
+  - Ollama
+  - Anthropic API
+  - Docker
+period: "2026"
+status: in-progress
+links:
+  repo: "https://github.com/dawidzebacki/glazurdar-quotes"
+order: 4
+featured: true
+---
+
+## Problem
+
+A one-man tiling and finishing business gets two or three inquiries a month, mostly through a marketplace form and e-mail. Each needs a priced offer. The contractor, Dariusz, was writing quotes with a general chatbot. The offers looked professional and had arithmetic errors: sections that did not add up, a document with three different totals. Clients check sums.
+
+At that volume the time saved is small. The value is elsewhere: no forgotten items, no wrong sums, assumptions written down, the same structure every time. I also build his [business website](https://glazur-dar.pl/), which is how I saw the problem.
+
+## My role
+
+I built it alone, end to end: the domain model, the pricing code, the LLM integration, the eval harness, the review panel and the deployment setup. The repository is public and runs on synthetic data only. Real rates are a private business asset and stay outside it.
+
+## Key decisions
+
+- **The model does language, code does numbers.** The model reads messy text and returns structure. Every quantity and price comes from deterministic Python. A guard compares each amount in model-written prose with what the pricing code produced.
+- **Assumption first.** Missing information is a normal case. A rule engine, with no LLM, adds an explicit assumption ("old building: demolition and rubble removal") and the quote prints it, so the client corrects an assumption instead of a mystery number.
+- **A human approves everything.** No code path sends anything to a client. The output is a draft, and the review step is a LangGraph interrupt where the contractor edits lines and assumptions. Each save is a new version.
+- **Privacy before intelligence.** Names, phones, e-mails and street addresses are redacted before any model call. Only redacted text reaches a provider, a trace or a log. The town and district stay, because the district is a real signal.
+- **Swappable models.** A small provider interface: a local 8B model through Ollama for development, an Anthropic model for the production tool. Prompts are versioned files, and a released version is never edited.
+
+## How it is tested
+
+The model is tested like any other component.
+
+- Pure domain code (geometry, assumptions, pricing, materials) has unit tests before any model work. Property-based tests hold the rule that a total equals the sum of its lines for any generated job.
+- 214 Python test functions across the core and the API, plus unit tests in the web panel.
+- A 20-case synthetic eval suite. CI has no model: the answers are recorded once and replayed.
+- Hard CI gates: sum integrity, PII redaction, valid catalog codes. Quality gates (schema validity, number guard) are reported but do not block, because they depend on which model is plugged in.
+
+## Result
+
+One replayed run of `qwen3:8b` on the 20 synthetic cases, prompt `extract.v2`:
+
+<Facts>
+  <Fact value="3 / 3">hard gates pass: sums, PII, catalog codes.</Fact>
+  <Fact value="18 / 20">extractions valid against the schema.</Fact>
+  <Fact value="0.54 / 0.67">mean precision and recall of extracted lines.</Fact>
+</Facts>
+
+<Note label="what this does and does not show" marked="A small local model alone is not enough.">
+
+Two of the 20 answers were cut off and failed validation twice, and the number guard flagged one case where the model invented a quantity. The deterministic gates held anyway, which is the point of keeping arithmetic out of the model. The limits: 20 cases, synthetic inquiries that share their author's style, labels drafted with a model's help, and one local model. I have not yet compared hosted models on the same cases.
+
+</Note>
+
+## What went wrong, in the open
+
+- **My hand-built reference case missed the target.** I rebuilt a real accepted quote as structured input and priced it with the engine. It came out about 12% above the accepted price, against a 10% target. I did not tune the rates to hit the target. The gap turned into questions about modifiers and rounding.
+- **A newer prompt was worse.** One revision removed the guard violations and degraded everything else, so the previous version stayed the default. The result is written down next to the prompt.
+
+## Still open
+
+- A real-model comparison (small local, mid-size and large hosted models) on all cases.
+- A public intake form, which needs a different privacy posture than the contractor's own tool.
+- Rate research: a separate graph that proposes rate changes, which a human approves one by one.
+
+## What I learned
+
+Put the model where language is the problem and keep it away from anything a pocket calculator does better. Write down every assumption you make on someone's behalf. And make "a human approves" a property of the system, not a promise.

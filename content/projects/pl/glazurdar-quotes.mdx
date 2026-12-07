@@ -1,0 +1,82 @@
+---
+title: GlazurDar Quotes
+slug: glazurdar-quotes
+summary: "Asystent wycen dla płytkarza: model czyta zapytanie, całą arytmetykę robi zwykły kod, a każdą wycenę zatwierdza człowiek."
+role: "Autor, solo"
+stack:
+  - Python 3.12
+  - Pydantic v2
+  - LangGraph
+  - FastAPI
+  - PostgreSQL
+  - Next.js
+  - LLM evals
+  - Hypothesis
+  - Ollama
+  - Anthropic API
+  - Docker
+period: "2026"
+status: in-progress
+links:
+  repo: "https://github.com/dawidzebacki/glazurdar-quotes"
+order: 4
+featured: true
+---
+
+## Problem
+
+Jednoosobowa firma płytkarsko-wykończeniowa dostaje dwa, trzy zapytania w miesiącu, głównie z formularza na portalu i mailem. Każde wymaga wyceny. Dariusz pisał oferty w ogólnym chatbocie. Wyglądały profesjonalnie, ale miały błędy w arytmetyce: sekcje, które się nie sumowały, dokument z trzema różnymi kwotami końcowymi. Klienci sprawdzają sumy.
+
+Przy takim wolumenie oszczędność czasu jest niewielka. Wartość leży gdzie indziej: żadnej pominiętej pozycji, żadnych błędnych sum, założenia spisane, za każdym razem ta sama struktura. Robię też jego [stronę firmową](https://glazur-dar.pl/), stąd znam ten problem.
+
+## Moja rola
+
+Zbudowałem to sam, od końca do końca: model domeny, kod wyceniający, integrację z LLM, harness do ewaluacji, panel akceptacji i konfigurację wdrożenia. Repozytorium jest publiczne i działa wyłącznie na danych syntetycznych. Prawdziwe stawki to prywatny zasób firmy i zostają poza nim.
+
+## Kluczowe decyzje
+
+- **Model robi język, kod robi liczby.** Model czyta chaotyczny tekst i zwraca strukturę. Każda ilość i każda cena pochodzi z deterministycznego Pythona. Strażnik porównuje każdą kwotę w tekście napisanym przez model z tym, co wyliczył kod wyceniający.
+- **Najpierw założenie.** Brak informacji to normalna sytuacja. Silnik reguł, bez LLM-a, dopisuje jawne założenie („stary budynek: skuwanie i wywóz gruzu”), a wycena je drukuje. Klient poprawia założenie, a nie tajemniczą liczbę.
+- **Człowiek zatwierdza wszystko.** Żadna ścieżka w kodzie nie wysyła niczego do klienta. Wynik to szkic, a akceptacja to przerwanie (interrupt) w LangGraph, w którym wykonawca edytuje pozycje i założenia. Każdy zapis to nowa wersja.
+- **Prywatność przed inteligencją.** Imiona, telefony, maile i adresy ulic są redagowane przed jakimkolwiek wywołaniem modelu. Do dostawcy, śladu czy logu trafia tylko tekst po redakcji. Miejscowość i dzielnica zostają, bo dzielnica to realny sygnał.
+- **Wymienne modele.** Mały interfejs dostawcy: lokalny model 8B przez Ollamę do pracy, model Anthropic w narzędziu produkcyjnym. Prompty to wersjonowane pliki, a wydana wersja nigdy się nie zmienia.
+
+## Jak to jest testowane
+
+Model jest testowany jak każdy inny komponent.
+
+- Czysta logika domenowa (geometria, założenia, wycena, materiały) ma testy jednostkowe, zanim pojawi się jakakolwiek praca z modelem. Testy właściwościowe pilnują reguły, że suma równa się sumie pozycji dla dowolnie wygenerowanej pracy.
+- 214 funkcji testowych w Pythonie (rdzeń i API) oraz testy jednostkowe w panelu webowym.
+- Syntetyczny zestaw 20 przypadków. CI nie ma modelu: odpowiedzi nagrano raz i odtwarza się je.
+- Twarde bramki w CI: spójność sum, redakcja danych osobowych, poprawne kody katalogu. Bramki jakości (poprawność schematu, strażnik liczb) są raportowane, ale nie blokują, bo zależą od podłączonego modelu.
+
+## Wynik
+
+Jedno odtworzone uruchomienie `qwen3:8b` na 20 syntetycznych przypadkach, prompt `extract.v2`:
+
+<Facts>
+  <Fact value="3 / 3">twarde bramki zaliczone: sumy, dane osobowe, kody katalogu.</Fact>
+  <Fact value="18 / 20">ekstrakcji zgodnych ze schematem.</Fact>
+  <Fact value="0,54 / 0,67">średnia precyzja i recall wyciągniętych pozycji.</Fact>
+</Facts>
+
+<Note label="co to pokazuje, a czego nie" marked="Mały model lokalny sam nie wystarcza.">
+
+Dwie z 20 odpowiedzi zostały ucięte i dwukrotnie nie przeszły walidacji, a strażnik liczb wychwycił jeden przypadek, w którym model wymyślił ilość. Twarde bramki mimo to wytrzymały, i o to chodzi w trzymaniu arytmetyki poza modelem. Ograniczenia: 20 przypadków, syntetyczne zapytania w stylu ich autora, etykiety przygotowane z pomocą modelu i jeden model lokalny. Modeli hostowanych nie porównałem jeszcze na tych samych przypadkach.
+
+</Note>
+
+## Co poszło nie tak, otwarcie
+
+- **Ręcznie odtworzony przypadek wzorcowy nie trafił w cel.** Odtworzyłem prawdziwą, przyjętą wycenę jako dane strukturalne i wyceniłem ją silnikiem. Wyszło około 12% powyżej przyjętej ceny, przy celu 10%. Nie dostrajałem stawek, żeby trafić w cel. Rozbieżność zamieniła się w pytania o modyfikatory i zaokrąglenia.
+- **Nowszy prompt był gorszy.** Jedna rewizja usunęła naruszenia strażnika, ale pogorszyła całą resztę, więc domyślna została poprzednia wersja. Wynik zapisałem obok promptu.
+
+## Co jeszcze otwarte
+
+- Prawdziwe porównanie modeli (mały lokalny, średni i duży hostowany) na wszystkich przypadkach.
+- Publiczny formularz zapytania, który wymaga innego podejścia do prywatności niż narzędzie samego wykonawcy.
+- Badanie stawek: osobny graf, który proponuje zmiany stawek, a człowiek zatwierdza je jedna po drugiej.
+
+## Czego się nauczyłem
+
+Wstaw model tam, gdzie problemem jest język, i trzymaj go z dala od wszystkiego, co kalkulator kieszonkowy robi lepiej. Zapisuj każde założenie, które przyjmujesz w czyimś imieniu. I zrób z „człowiek zatwierdza” własność systemu, a nie obietnicę.
