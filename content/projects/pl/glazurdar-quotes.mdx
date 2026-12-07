@@ -40,6 +40,22 @@ Zbudowałem to sam, od końca do końca: model domeny, kod wyceniający, integra
 
 Demo live, [glazur-dar.pl](https://glazur-dar.pl/), to statyczna strona zbudowana w Astro. Repozytorium jest prywatne, bo zawiera zdjęcia i teksty klienta.
 
+<Figure
+  src="/images/glazurdar-home.webp"
+  width={1440}
+  height={900}
+  alt="Strona główna glazur-dar.pl: nagłówek „Łazienki pod klucz w Trójmieście”, krótki opis, dwa przyciski, cztery kafelki z informacjami i zdjęcie gotowej łazienki z kartą ocen."
+/>
+
+<Figure
+  src="/images/glazurdar-works.webp"
+  width={1440}
+  height={900}
+  alt="Strona realizacji glazur-dar.pl: nagłówek i rząd zdjęć gotowych łazienek z płytkami wielkoformatowymi."
+>
+  Działająca strona glazur-dar.pl.
+</Figure>
+
 - **Edytuje ją sam.** Dariusz loguje się na `/admin` kontem GitHub, co otwiera formularz Sveltia CMS: tytuł, tagi, metraż, termin i zdjęcia prosto z telefonu.
 - **Każdy zapis to commit.** Nie ma bazy danych. Treść leży w repozytorium, więc każda zmiana ma historię i można ją cofnąć.
 - **Build robi nudną robotę.** Push uruchamia budowę na Vercelu. Skrypt nadaje każdemu zdjęciu preset, prostowanie, kadr i znak wodny, a Astro generuje stronę z nową realizacją, tagami i podobnymi realizacjami. Po około dwóch minutach jest na żywo.

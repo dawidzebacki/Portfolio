@@ -40,6 +40,22 @@ I built it alone, end to end: the domain model, the pricing code, the LLM integr
 
 The live demo, [glazur-dar.pl](https://glazur-dar.pl/), is a static site built with Astro. The repository behind it is private, because it holds a client's photos and texts.
 
+<Figure
+  src="/images/glazurdar-home.webp"
+  width={1440}
+  height={900}
+  alt="Home page of glazur-dar.pl: the headline 'Bathrooms turnkey in the Tricity' in Polish, a short intro, two buttons, four fact tiles and a photo of a finished bathroom with a rating card."
+/>
+
+<Figure
+  src="/images/glazurdar-works.webp"
+  width={1440}
+  height={900}
+  alt="The projects page of glazur-dar.pl: a heading and a row of photos of finished bathrooms with large-format tiles."
+>
+  The live site, glazur-dar.pl (in Polish).
+</Figure>
+
 - **He edits it himself.** Dariusz logs in at `/admin` with a GitHub account, which opens a Sveltia CMS form: title, tags, area, timeline and photos straight from his phone.
 - **Every save is a commit.** There is no database. The content lives in the repository, so every change has a history and can be reverted.
 - **The build does the boring work.** A push triggers a build on Vercel. A script gives each photo a preset, straightening, a crop and a watermark, and Astro generates the page with the new project, its tags and similar projects. After about two minutes it is live.
