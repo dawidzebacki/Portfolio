@@ -1,0 +1,73 @@
+---
+title: ORA.studio
+slug: orastudio
+summary: "A marketing site for a documentary photography brand, built under a written brand system with an agent that audits it and a human who accepts every step."
+role: "Author, with Claude Code"
+stack:
+  - Astro
+  - TypeScript
+  - Vanilla CSS
+  - Netlify Forms
+  - Google Consent Mode v2
+  - Claude Code
+period: "2026"
+status: live
+links:
+  demo: "https://orastudio.art/"
+  repo: "https://github.com/dawidzebacki/orastudio"
+order: 5
+featured: false
+---
+
+## Problem
+
+Ada, a documentary photographer in the Tricity, needed a site that does not look like a template. It had to sell two services under one brand, events and business on one side and weddings on the other, and it had to be legal from day one: contact forms, analytics and a privacy policy that matches what the site really does.
+
+It is my wife's business, so the client was easy to reach and hard to say no to.
+
+## My role
+
+I built it alone, with Claude Code, from the brand brief to the production deploy. Ada decided on the brand, wrote the copy and accepted the steps one by one.
+
+<Figure
+  src="/images/orastudio-light.webp"
+  width={1440}
+  height={900}
+  alt="Home page of orastudio.art in the light theme: a small italic line above a large serif word with an amber dot, two buttons, and a cookie consent banner at the bottom."
+>
+  The live site in Polish, light theme, with the consent banner a first-time visitor sees.
+</Figure>
+
+<Figure
+  src="/images/orastudio-dark.webp"
+  width={1440}
+  height={900}
+  alt="The same page in the dark theme: a warm dark brown background, cream text and the same terracotta buttons."
+>
+  The dark theme is a warm darkroom, not an inverted copy.
+</Figure>
+
+## Key decisions
+
+- **A written brand system the agent has to obey.** `CLAUDE.md` holds the palette (a 60/30/10 split), the type rules and a list of hard bans. A read-only `brand-guardian` agent reviews each component against it and returns violations without touching a file. An `/audyt` command runs the same check on the whole site.
+- **One narrow step, then stop.** The agent builds one page or component and waits for acceptance. There are 24 numbered steps in the log, each marked accepted or waiting.
+- **Design tokens, and a dark theme made of primitives.** Components use roles such as `--c-surface`, never raw hex values. The dark theme swaps only the primitive colours, so no component had to be touched.
+- **Almost no JavaScript.** The gallery filter is radio inputs and CSS. The lightbox is a native `<dialog>`. The mobile menu and the theme toggle are the only scripts of any size. The whole project has one Astro integration, the sitemap, and no UI library.
+- **Consent first.** Consent Mode v2 starts as `denied` for all four storage signals, in a script that runs before Google Tag Manager. The banner sends the update, and the choice is stored locally.
+- **No invented content.** The testimonials section on the wedding page was removed, because a photographer who is only starting out has no reviews yet, and made-up quotes would be fake recommendations.
+
+## What the audit caught
+
+<Facts>
+  <Fact value="18">pages in the last audited build.</Fact>
+  <Fact value="1">Astro integration (the sitemap). No UI library.</Fact>
+  <Fact value="24">numbered steps in the project log, each waiting for her sign-off.</Fact>
+</Facts>
+
+- **A policy that promised more than the site did.** Ada's finished privacy policy said tools start only after consent. The site loaded Tag Manager unconditionally. I wrote that gap down in the project log, and the next step built the banner and Consent Mode so that reality matches the text.
+- **A double brand in the page title** on three pages, and small grey text below AA contrast in the footer and forms. Both were fixed after the audit.
+- **Still open, on purpose:** the terracotta button in the dark theme sits near 4.3:1 on contrast, a little under the AA threshold of 4.5. Fixing it means darker buttons, and that is a brand decision, not a bug. It is written down for Ada.
+
+## What I learned
+
+A brand system is a spec for the agent as much as for the client. Once the rules were written down as bans and tokens, the review could be automated, and my part shrank to deciding. The other lesson was the privacy policy: the text a client signs off and the code that ships are two different things, and someone has to compare them.

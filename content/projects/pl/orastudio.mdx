@@ -1,0 +1,73 @@
+---
+title: ORA.studio
+slug: orastudio
+summary: "Strona marki fotografii dokumentalnej, zbudowana według spisanego systemu marki, z agentem, który ją audytuje, i człowiekiem, który akceptuje każdy krok."
+role: "Autor, z Claude Code"
+stack:
+  - Astro
+  - TypeScript
+  - Vanilla CSS
+  - Netlify Forms
+  - Google Consent Mode v2
+  - Claude Code
+period: "2026"
+status: live
+links:
+  demo: "https://orastudio.art/"
+  repo: "https://github.com/dawidzebacki/orastudio"
+order: 5
+featured: false
+---
+
+## Problem
+
+Ada, fotografka dokumentalna z Trójmiasta, potrzebowała strony, która nie wygląda jak szablon. Miała sprzedawać dwie usługi pod jedną marką: wydarzenia i biznes z jednej strony, śluby z drugiej. I musiała być zgodna z prawem od pierwszego dnia: formularze, analityka i polityka prywatności zgodna z tym, co strona naprawdę robi.
+
+To firma mojej żony, więc klientkę łatwo było złapać, a trudno jej odmówić.
+
+## Moja rola
+
+Zbudowałem to sam, z Claude Code, od briefu marki po wdrożenie produkcyjne. Ada decydowała o marce, napisała treści i akceptowała kroki jeden po drugim.
+
+<Figure
+  src="/images/orastudio-light.webp"
+  width={1440}
+  height={900}
+  alt="Strona główna orastudio.art w jasnym motywie: mały kursywny wers nad dużym słowem szeryfowym z bursztynową kropką, dwa przyciski i baner zgody na cookies u dołu."
+>
+  Działająca strona, jasny motyw, z banerem zgody, który widzi nowy odwiedzający.
+</Figure>
+
+<Figure
+  src="/images/orastudio-dark.webp"
+  width={1440}
+  height={900}
+  alt="Ta sama strona w ciemnym motywie: ciepłe, ciemnobrązowe tło, kremowy tekst i te same terakotowe przyciski."
+>
+  Ciemny motyw to ciepła ciemnia, a nie odwrócona kopia.
+</Figure>
+
+## Kluczowe decyzje
+
+- **Spisany system marki, którego agent musi przestrzegać.** `CLAUDE.md` zawiera paletę (podział 60/30/10), zasady typografii i listę twardych zakazów. Agent `brand-guardian`, tylko do odczytu, sprawdza każdy komponent względem niej i zwraca naruszenia, nie ruszając żadnego pliku. Komenda `/audyt` robi to samo dla całej strony.
+- **Jeden wąski krok, potem stop.** Agent buduje jedną stronę albo komponent i czeka na akceptację. W dzienniku jest 24 ponumerowane kroki, każdy oznaczony jako zaakceptowany albo czekający.
+- **Tokeny designu i ciemny motyw zbudowany z prymitywów.** Komponenty używają ról, takich jak `--c-surface`, nigdy surowych wartości hex. Ciemny motyw podmienia tylko prymitywne kolory, więc nie trzeba było ruszać żadnego komponentu.
+- **Prawie bez JavaScriptu.** Filtr galerii to inputy radio i CSS. Lightbox to natywny `<dialog>`. Jedyne większe skrypty to menu mobilne i przełącznik motywu. W całym projekcie jest jedna integracja Astro, mapa strony, i żadnej biblioteki UI.
+- **Najpierw zgoda.** Consent Mode v2 startuje jako `denied` dla wszystkich czterech sygnałów, w skrypcie uruchamianym przed Google Tag Manager. Baner wysyła aktualizację, a wybór zapisuje się lokalnie.
+- **Bez zmyślonych treści.** Sekcję z opiniami na stronie ślubów usunąłem, bo fotografka na starcie nie ma jeszcze opinii, a zmyślone cytaty byłyby fałszywymi rekomendacjami.
+
+## Co wychwycił audyt
+
+<Facts>
+  <Fact value="18">stron w ostatnio audytowanym buildzie.</Fact>
+  <Fact value="1">integracja Astro (mapa strony). Bez biblioteki UI.</Fact>
+  <Fact value="24">ponumerowane kroki w dzienniku projektu, każdy czekający na jej zgodę.</Fact>
+</Facts>
+
+- **Polityka obiecywała więcej, niż robiła strona.** Gotowa polityka prywatności Ady mówiła, że narzędzia startują dopiero po zgodzie. Strona ładowała Tag Managera bezwarunkowo. Zapisałem tę lukę w dzienniku projektu, a następny krok zbudował baner i Consent Mode, żeby rzeczywistość zgadzała się z tekstem.
+- **Podwójna marka w tytule strony** na trzech podstronach oraz szary tekst poniżej kontrastu AA w stopce i formularzach. Oba poprawione po audycie.
+- **Nadal otwarte, celowo:** terakotowy przycisk w ciemnym motywie ma kontrast około 4,3:1, czyli trochę poniżej progu AA 4,5. Poprawka oznacza ciemniejsze przyciski, a to decyzja marki, nie błąd. Jest zapisana dla Ady.
+
+## Czego się nauczyłem
+
+System marki jest specyfikacją dla agenta tak samo jak dla klientki. Gdy zasady spisałem jako zakazy i tokeny, przegląd dało się zautomatyzować, a moja rola skurczyła się do decydowania. Druga lekcja to polityka prywatności: tekst, który klientka zatwierdza, i kod, który idzie na produkcję, to dwie różne rzeczy i ktoś musi je porównać.
