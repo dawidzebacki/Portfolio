@@ -28,7 +28,7 @@ const homes: Record<Locale, Home> = {
         id: "full-stack",
         title: "Full-stack",
         // TODO(dawid): check the list matches what you want to be known for
-        text: "Frontend plus whatever the product needs behind it: TypeScript backends over microservices, Node and NestJS, auth and multi-tenancy, payments, CI/CD on AWS. Python is next, because the AI world speaks it. The unglamorous parts that make the pretty parts work.",
+        text: "Frontend plus whatever the product needs behind it: TypeScript backends over microservices, Node and NestJS, auth and multi-tenancy, payments, CI/CD on AWS. Python already runs in a production tool of mine, and I am still learning it, because the AI world speaks it. TypeScript is where I am fluent. The unglamorous parts that make the pretty parts work.",
         proof: { label: "PR Analyzer", route: "projects", slug: "pr-analyzer" },
       },
       {
@@ -80,7 +80,7 @@ const homes: Record<Locale, Home> = {
       {
         id: "full-stack",
         title: "Full-stack",
-        text: "Frontend plus wszystko, czego produkt potrzebuje z tyłu: backendy w TypeScripcie nad mikroserwisami, Node i NestJS, auth i multitenancy, płatności, CI/CD na AWS. Teraz dokładam Pythona, bo świat AI mówi właśnie nim. Mało efektowne części, dzięki którym te efektowne działają.",
+        text: "Frontend plus wszystko, czego produkt potrzebuje z tyłu: backendy w TypeScripcie nad mikroserwisami, Node i NestJS, auth i multitenancy, płatności, CI/CD na AWS. Python już działa u mnie w produkcyjnym narzędziu, a ja wciąż się go uczę, bo świat AI mówi właśnie nim. W TypeScripcie czuję się swobodnie. Mało efektowne części, dzięki którym te efektowne działają.",
         proof: { label: "PR Analyzer", route: "projects", slug: "pr-analyzer" },
       },
       {
