@@ -18,6 +18,7 @@ stack:
 period: "2026"
 status: live
 links:
+  demo: "https://glazur-dar.pl/"
   repo: "https://github.com/dawidzebacki/glazurdar-quotes"
 order: 4
 featured: true
@@ -25,9 +26,9 @@ featured: true
 
 ## Problem
 
-Jednoosobowa firma płytkarsko-wykończeniowa dostaje dwa, trzy zapytania w miesiącu, głównie z formularza na portalu i mailem. Każde wymaga wyceny. Dariusz pisał oferty w ogólnym chatbocie. Wyglądały profesjonalnie, ale miały błędy w arytmetyce: sekcje, które się nie sumowały, dokument z trzema różnymi kwotami końcowymi. Klienci sprawdzają sumy.
+Jednoosobowa firma płytkarsko-wykończeniowa dostaje dwa, trzy zapytania w miesiącu, głównie z formularza na portalu i mailem. Każde wymaga wyceny. Dariusz pisał oferty w ogólnym chatbocie. Wyglądały profesjonalnie. Miały też trzy różne kwoty końcowe w jednym dokumencie. Klienci sprawdzają sumy.
 
-Przy takim wolumenie oszczędność czasu jest niewielka. Wartość leży gdzie indziej: żadnej pominiętej pozycji, żadnych błędnych sum, założenia spisane, za każdym razem ta sama struktura. Robię też jego [stronę firmową](https://glazur-dar.pl/), stąd znam ten problem.
+Przy takim wolumenie oszczędność czasu jest niewielka. Chodzi o coś innego: żadnej pominiętej pozycji, żadnych błędnych sum, założenia spisane, za każdym razem ta sama struktura. Zrobiłem też jego [stronę firmową](https://glazur-dar.pl/), która jest demem live tego projektu i dzięki której zauważyłem problem.
 
 ## Moja rola
 
@@ -69,7 +70,7 @@ Dwie z 20 odpowiedzi zostały ucięte i dwukrotnie nie przeszły walidacji, a st
 
 ## Co poszło nie tak, otwarcie
 
-- **Ręcznie odtworzony przypadek wzorcowy nie trafił w cel.** Odtworzyłem prawdziwą, przyjętą wycenę jako dane strukturalne i wyceniłem ją silnikiem. Wyszło około 12% powyżej przyjętej ceny, przy celu 10%. Nie dostrajałem stawek, żeby trafić w cel. Rozbieżność zamieniła się w pytania o modyfikatory i zaokrąglenia.
+- **Ręcznie odtworzony przypadek wzorcowy nie trafił w cel.** Odtworzyłem prawdziwą, przyjętą wycenę jako dane strukturalne i wyceniłem ją silnikiem. Wyszło około 12% powyżej przyjętej ceny, przy celu 10%. Mój silnik chciał więcej pieniędzy, niż klient zgodził się zapłacić. Nie dostrajałem stawek, żeby to ukryć. Rozbieżność zamieniła się w pytania o modyfikatory i zaokrąglenia.
 - **Nowszy prompt był gorszy.** Jedna rewizja usunęła naruszenia strażnika, ale pogorszyła całą resztę, więc domyślna została poprzednia wersja. Wynik zapisałem obok promptu.
 
 ## Co jeszcze otwarte
@@ -78,6 +79,10 @@ Dwie z 20 odpowiedzi zostały ucięte i dwukrotnie nie przeszły walidacji, a st
 - Publiczny formularz zapytania, który wymaga innego podejścia do prywatności niż narzędzie samego wykonawcy.
 - Badanie stawek: osobny graf, który proponuje zmiany stawek, a człowiek zatwierdza je jedna po drugiej.
 
+## Wideo
+
+Będzie odcinek, jak tylko go nagram: całe narzędzie na ekranie i droga, którą do niego doszedłem, razem z tym, co poszło źle. Podlinkuję go tutaj.
+
 ## Czego się nauczyłem
 
-Wstaw model tam, gdzie problemem jest język, i trzymaj go z dala od wszystkiego, co kalkulator kieszonkowy robi lepiej. Zapisuj każde założenie, które przyjmujesz w czyimś imieniu. I zrób z „człowiek zatwierdza” własność systemu, a nie obietnicę.
+Wstaw model tam, gdzie problemem jest język, i trzymaj go z dala od wszystkiego, co kalkulator kieszonkowy robi lepiej. Zapisuj każde założenie, które przyjmujesz w czyimś imieniu. Zrób z „człowiek zatwierdza” własność systemu, a nie obietnicę. Model pisze zdania. Kalkulator pilnuje rachunków.
